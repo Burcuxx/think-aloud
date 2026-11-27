@@ -15,7 +15,8 @@ The first tool is **Prompt cards**: teachers build flip-card decks that get stud
 ## Project layout
 
 ```
-frontend/   Vue 3 + Vite + TypeScript + Pinia + Vue Router
+frontend/   Vue 3 + Vite + TypeScript + Tailwind CSS 4 + Pinia + Vue Router
+backend/    Draft Directus + PostgreSQL Docker setup (CMS choice pending)
 docs/       Architecture, CMS & database options, REST API contract, brand guide
 ```
 
@@ -43,6 +44,8 @@ There is no backend yet. Blog, about and tools content comes from `src/mocks/`, 
 | `src/composables/useStackPlayer.ts` | Flip/deal logic for one stack (unit-tested) |
 | `src/components/cards/` | Card UI: flip card, faces, stack player, card editor, theme editor |
 | `src/views/` | Pages: home, blog, about, tools, deck library, editor, presenter |
+| `src/styles/tokens.css` | Design tokens (colours, fonts, radii, shadows) used by Tailwind |
+| `src/styles/main.css` | Tailwind setup, base styles and a few shared component classes (`btn`, `pill`, `field`…) |
 
 ## Deployment (GitHub Pages)
 

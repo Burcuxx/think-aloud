@@ -6,54 +6,14 @@ defineProps<{ post: BlogPostSummary }>()
 </script>
 
 <template>
-  <article class="post-card">
-    <p class="post-card__meta">
+  <article class="relative rounded-card border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-card">
+    <p class="m-0 flex flex-wrap items-center gap-1.5 text-xs text-muted">
       <time :datetime="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
       <span v-for="t in post.tags" :key="t" class="pill">{{ t }}</span>
     </p>
-    <h3><RouterLink :to="`/blog/${post.slug}`">{{ post.title }}</RouterLink></h3>
-    <p class="post-card__excerpt">{{ post.excerpt }}</p>
+    <h3 class="my-2 text-lg">
+      <RouterLink :to="`/blog/${post.slug}`" class="text-ink no-underline after:absolute after:inset-0">{{ post.title }}</RouterLink>
+    </h3>
+    <p class="m-0 text-[0.95rem] text-muted">{{ post.excerpt }}</p>
   </article>
 </template>
-
-<style scoped>
-.post-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.25rem;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.post-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.4);
-}
-.post-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-h3 {
-  margin: 0.5rem 0;
-  font-size: 1.15rem;
-}
-h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.post-card__excerpt {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-</style>

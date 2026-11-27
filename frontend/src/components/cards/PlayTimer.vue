@@ -27,56 +27,26 @@ const done = computed(() => props.restartKey > 0 && left.value === 0)
 </script>
 
 <template>
-  <div class="timer" :class="{ done }" role="timer" :aria-label="`${Math.ceil(left)} seconds left`">
-    <div class="timer__track"><div class="timer__bar" :style="{ transform: `scaleX(${fraction})` }" /></div>
-    <span class="timer__label">{{ done ? "Time's up!" : restartKey ? `${Math.ceil(left)}s` : `${seconds}s timer` }}</span>
-    <button v-if="restartKey && !done" type="button" class="timer__btn" @click="paused = !paused">{{ paused ? 'Resume' : 'Pause' }}</button>
+  <div class="mx-auto flex w-full max-w-[520px] items-center gap-3 text-sm text-(--play-ink) tabular-nums" role="timer" :aria-label="`${Math.ceil(left)} seconds left`">
+    <div class="h-2 flex-1 overflow-hidden rounded-full bg-(--play-ink)/15">
+      <div class="h-full origin-left bg-(--deck-accent) transition-transform duration-100 ease-linear" :style="{ transform: `scaleX(${fraction})` }" />
+    </div>
+    <span class="min-w-22 text-right" :class="{ 'animate-[pulse-scale_0.8s_ease-in-out_3] font-bold text-(--deck-accent)': done }">
+      {{ done ? "Time's up!" : restartKey ? `${Math.ceil(left)}s` : `${seconds}s timer` }}
+    </span>
+    <button
+      v-if="restartKey && !done"
+      type="button"
+      class="cursor-pointer rounded-full border border-(--play-ink)/30 bg-transparent px-3 py-0.5 text-inherit"
+      @click="paused = !paused"
+    >
+      {{ paused ? 'Resume' : 'Pause' }}
+    </button>
   </div>
 </template>
 
 <style scoped>
-.timer {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: min(100%, 520px);
-  margin-inline: auto;
-  color: var(--play-ink);
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-.timer__track {
-  flex: 1;
-  height: 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--play-ink) 15%, transparent);
-  overflow: hidden;
-}
-.timer__bar {
-  height: 100%;
-  background: var(--deck-accent);
-  transform-origin: left;
-  transition: transform 100ms linear;
-}
-.timer__label {
-  min-width: 5.5rem;
-  text-align: right;
-}
-.done .timer__label {
-  font-weight: 700;
-  color: var(--deck-accent);
-  animation: pulse 0.8s ease-in-out 3;
-}
-.timer__btn {
-  border: 1px solid color-mix(in srgb, var(--play-ink) 30%, transparent);
-  background: transparent;
-  color: inherit;
-  border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  cursor: pointer;
-  font: inherit;
-}
-@keyframes pulse {
+@keyframes pulse-scale {
   50% {
     transform: scale(1.15);
   }

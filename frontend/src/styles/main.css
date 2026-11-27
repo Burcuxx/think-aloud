@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    @apply overflow-x-hidden bg-page font-sans leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply leading-tight font-bold text-balance;
+  }
+  h1 {
+    @apply text-[clamp(1.8rem,4vw,2.6rem)];
+  }
+  h2 {
+    @apply text-2xl;
+  }
+  a {
+    @apply text-navy;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-navy;
+  }
+  input:where([type='text'], [type='url'], [type='number'], [type='search'], [type='email']),
+  textarea,
+  select {
+    @apply w-full min-w-0 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[0.95rem] text-ink;
+  }
+  input[type='number'] {
+    @apply w-auto;
+  }
+  textarea {
+    @apply resize-y;
+  }
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    @apply accent-navy;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply size-4;
+  }
+  fieldset {
+    @apply m-0 flex min-w-0 flex-col gap-2.5 rounded-xl border border-line px-3.5 pt-3 pb-3.5;
+  }
+  legend {
+    @apply px-1.5 text-sm font-bold;
+  }
+}
+
+/* A few repeated controls, shared so every page looks the same. */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 md:px-6;
+  }
+  .page {
+    @apply pt-8 pb-16;
+  }
+  .eyebrow {
+    @apply m-0 text-xs font-semibold tracking-eyebrow text-magenta uppercase;
+  }
+  .text-gradient {
+    @apply bg-linear-to-r from-sky to-magenta bg-clip-text text-transparent;
+  }
+  .pill {
+    @apply inline-block rounded-full bg-navy/10 px-2.5 py-px text-xs font-semibold text-navy no-underline;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-control border border-line bg-surface px-4 py-2 font-semibold whitespace-nowrap text-ink no-underline hover:border-ink/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-navy bg-navy text-white hover:bg-linear-to-r hover:from-navy hover:to-magenta/80;
+  }
+  .btn-danger {
+    @apply self-start border-danger-soft text-danger;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-sm;
+  }
+  .icon-btn-sm {
+    @apply inline-grid size-7 cursor-pointer place-items-center rounded-md border border-line bg-surface p-0 text-xs text-ink disabled:cursor-default disabled:opacity-35 aria-pressed:bg-surface-2;
+  }
+  .chip-btn {
+    @apply cursor-pointer rounded-full border border-dashed border-line bg-transparent px-3 py-1 text-xs text-ink hover:border-navy hover:text-navy;
+  }
+  .link-btn {
+    @apply cursor-pointer border-0 bg-transparent p-0 text-xs text-navy underline;
+  }
+
+  .field {
+    @apply flex flex-col gap-1 text-sm font-semibold;
+  }
+  .field-inline {
+    @apply flex flex-wrap items-center gap-2 text-sm;
+  }
+  .hint {
+    @apply m-0 text-xs text-muted;
+  }
+  .segmented {
+    @apply inline-flex flex-wrap overflow-hidden rounded-control border border-line;
+  }
+  .segmented > button {
+    @apply cursor-pointer border-0 bg-surface px-3 py-1.5 text-sm text-ink not-first:border-l not-first:border-line aria-pressed:bg-navy aria-pressed:text-white;
+  }
+}

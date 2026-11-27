@@ -5,27 +5,28 @@ defineProps<{ label: string; name?: string; color?: string; pattern: BackPattern
 </script>
 
 <template>
-  <div class="card-back" :class="`pattern-${pattern}`" :style="color ? { '--back-bg': color } : undefined">
-    <div class="card-back__frame">
-      <span class="card-back__label">{{ label || '?' }}</span>
-      <span v-if="name" class="card-back__name">{{ name }}</span>
+  <div
+    class="@container relative grid h-full place-items-center bg-(--back-bg) p-[8%] font-(family-name:--card-font) text-(--back-text)"
+    :class="`pattern-${pattern}`"
+    :style="color ? { '--back-bg': color } : undefined"
+  >
+    <div
+      class="flex size-full flex-col items-center justify-center gap-2 rounded-[calc(var(--card-radius)*0.7)] border-2 border-(--back-text)/55 text-center"
+    >
+      <span class="text-[clamp(1.5rem,14cqw,4rem)] leading-tight font-bold break-words">{{ label || '?' }}</span>
+      <span v-if="name" class="text-sm tracking-widest uppercase opacity-85">{{ name }}</span>
     </div>
-    <span v-if="remaining !== undefined" class="card-back__count">{{ remaining }} left</span>
+    <span v-if="remaining !== undefined" class="absolute right-[6%] bottom-[4%] text-xs opacity-80">{{ remaining }} left</span>
   </div>
 </template>
 
 <style scoped>
-.card-back {
-  container-type: inline-size;
+/* Card-back patterns, drawn in the back text colour so they suit any theme. */
+.pattern-dots,
+.pattern-stripes,
+.pattern-grid,
+.pattern-waves {
   --ink: color-mix(in srgb, var(--back-text) 20%, transparent);
-  position: relative;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background-color: var(--back-bg);
-  color: var(--back-text);
-  font-family: var(--card-font);
-  padding: 8%;
 }
 .pattern-dots {
   background-image: radial-gradient(var(--ink) 2px, transparent 2.6px);
@@ -41,36 +42,5 @@ defineProps<{ label: string; name?: string; color?: string; pattern: BackPattern
 .pattern-waves {
   background-image: radial-gradient(circle at 50% 100%, transparent 8px, var(--ink) 9px, var(--ink) 11px, transparent 12px);
   background-size: 26px 13px;
-}
-.card-back__frame {
-  width: 100%;
-  height: 100%;
-  border: 2px solid color-mix(in srgb, var(--back-text) 55%, transparent);
-  border-radius: calc(var(--card-radius) * 0.7);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-align: center;
-}
-.card-back__label {
-  font-size: clamp(1.5rem, 14cqw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  word-break: break-word;
-}
-.card-back__name {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-.card-back__count {
-  position: absolute;
-  bottom: 4%;
-  right: 6%;
-  font-size: 0.75rem;
-  opacity: 0.8;
 }
 </style>

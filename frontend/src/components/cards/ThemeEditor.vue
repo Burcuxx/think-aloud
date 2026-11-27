@@ -31,19 +31,19 @@ const PATTERNS = Object.keys(PATTERN_LABELS) as BackPattern[]
 </script>
 
 <template>
-  <div class="theme-editor">
+  <div class="flex flex-col gap-4">
     <fieldset>
       <legend>Presets</legend>
-      <div class="presets">
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
         <button
           v-for="p in THEME_PRESETS"
           :key="p.name"
           type="button"
-          class="preset"
+          class="flex cursor-pointer items-center gap-2 rounded-control border border-black/10 p-2 text-left text-sm"
           :style="{ background: p.theme.backBg, color: p.theme.backText, fontFamily: p.theme.font ? fontStack(p.theme.font) : undefined }"
           @click="applyPreset(p.theme)"
         >
-          <span class="preset__face" :style="{ background: p.theme.faceBg, color: p.theme.faceText }">Aa</span>
+          <span class="grid size-7 shrink-0 place-items-center rounded-md text-xs" :style="{ background: p.theme.faceBg, color: p.theme.faceText }">Aa</span>
           {{ p.name }}
         </button>
       </div>
@@ -51,19 +51,26 @@ const PATTERNS = Object.keys(PATTERN_LABELS) as BackPattern[]
 
     <fieldset>
       <legend>Text</legend>
-      <label class="stacked-field">
+      <label class="field">
         Font
         <select v-model="theme.font" :style="{ fontFamily: fontStack(theme.font) }">
           <option v-for="f in FONTS" :key="f.key" :value="f.key" :style="{ fontFamily: f.stack }">{{ f.label }} — {{ f.hint }}</option>
         </select>
       </label>
-      <label class="stacked-field">
-        Size <output>{{ theme.fontSize.toFixed(1) }}×</output>
+      <label class="field">
+        <span class="flex justify-between">Size <output class="font-normal text-muted tabular-nums">{{ theme.fontSize.toFixed(1) }}×</output></span>
         <input v-model.number="theme.fontSize" type="range" min="0.8" max="4" step="0.1" />
       </label>
-      <div class="field-row">
+      <div class="flex flex-wrap gap-3">
         <div class="segmented" role="group" aria-label="Font weight">
-          <button v-for="w in [400, 600, 700] as const" :key="w" type="button" :aria-pressed="theme.fontWeight === w" :style="{ fontWeight: w }" @click="theme.fontWeight = w">
+          <button
+            v-for="w in [400, 600, 700] as const"
+            :key="w"
+            type="button"
+            :aria-pressed="theme.fontWeight === w"
+            :style="{ fontWeight: w }"
+            @click="theme.fontWeight = w"
+          >
             {{ w === 400 ? 'Regular' : w === 600 ? 'Semi' : 'Bold' }}
           </button>
         </div>
@@ -76,9 +83,9 @@ const PATTERNS = Object.keys(PATTERN_LABELS) as BackPattern[]
 
     <fieldset>
       <legend>Colours</legend>
-      <div class="colors">
-        <label v-for="c in COLORS" :key="c.key" class="color-field">
-          <input v-model="theme[c.key]" type="color" />
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+        <label v-for="c in COLORS" :key="c.key" class="flex cursor-pointer items-center gap-2 text-sm">
+          <input v-model="theme[c.key]" type="color" class="size-9 cursor-pointer rounded-lg border border-line bg-transparent p-0" />
           <span>{{ c.label }}</span>
         </label>
       </div>
@@ -86,90 +93,31 @@ const PATTERNS = Object.keys(PATTERN_LABELS) as BackPattern[]
 
     <fieldset>
       <legend>Card</legend>
-      <div class="segmented" role="group" aria-label="Card shape">
+      <div class="segmented self-start" role="group" aria-label="Card shape">
         <button v-for="s in SHAPES" :key="s.key" type="button" :aria-pressed="theme.shape === s.key" @click="theme.shape = s.key">{{ s.label }}</button>
       </div>
-      <label class="stacked-field">
+      <label class="field">
         Back pattern
         <select v-model="theme.backPattern">
           <option v-for="p in PATTERNS" :key="p" :value="p">{{ PATTERN_LABELS[p] }}</option>
         </select>
       </label>
-      <label class="stacked-field">
-        Corner roundness <output>{{ theme.radius }}px</output>
+      <label class="field">
+        <span class="flex justify-between">Corner roundness <output class="font-normal text-muted tabular-nums">{{ theme.radius }}px</output></span>
         <input v-model.number="theme.radius" type="range" min="0" max="40" step="1" />
       </label>
     </fieldset>
 
     <fieldset>
       <legend>Flip animation</legend>
-      <div class="segmented" role="group" aria-label="Flip direction">
+      <div class="segmented self-start" role="group" aria-label="Flip direction">
         <button type="button" :aria-pressed="theme.flipAxis === 'y'" @click="theme.flipAxis = 'y'">↔ Sideways</button>
         <button type="button" :aria-pressed="theme.flipAxis === 'x'" @click="theme.flipAxis = 'x'">↕ Vertical</button>
       </div>
-      <label class="stacked-field">
-        Speed <output>{{ (theme.flipMs / 1000).toFixed(1) }}s</output>
+      <label class="field">
+        <span class="flex justify-between">Speed <output class="font-normal text-muted tabular-nums">{{ (theme.flipMs / 1000).toFixed(1) }}s</output></span>
         <input v-model.number="theme.flipMs" type="range" min="150" max="1500" step="50" />
       </label>
     </fieldset>
   </div>
 </template>
-
-<style scoped>
-.theme-editor {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.presets {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: 0.5rem;
-}
-.preset {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem;
-  border-radius: 10px;
-  border: 1px solid rgb(0 0 0 / 0.1);
-  cursor: pointer;
-  font-size: 0.85rem;
-  text-align: left;
-}
-.preset__face {
-  width: 1.8rem;
-  height: 1.8rem;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  flex-shrink: 0;
-}
-.colors {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 0.5rem;
-}
-.color-field {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-.color-field input {
-  width: 2.2rem;
-  height: 2.2rem;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-}
-output {
-  float: right;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-</style>

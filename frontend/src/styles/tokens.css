@@ -1,0 +1,47 @@
+/*
+ * Think Aloud design tokens: the single source for colours, type, radii and
+ * shadows. Tailwind turns each token into utilities (bg-navy, text-muted,
+ * border-line, rounded-card, shadow-card, font-brand, h-header…) and also
+ * exposes it as a CSS variable (var(--color-navy)) for the few hand-written
+ * styles. Brand values come from the logo; see docs/brand.md.
+ *
+ * Deck themes (colours/fonts a teacher picks per deck) are user data, not
+ * design tokens. They are set at runtime as --face-bg, --back-bg, etc. in
+ * src/utils/theme.ts.
+ */
+@theme static {
+  /* Brand */
+  --color-navy: #2b3189;
+  --color-sky: #1a9de1;
+  --color-cyan: #13a2e8;
+  --color-magenta: #9d50a0;
+
+  /* Neutrals (blue-tinted to sit with the brand) */
+  --color-page: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef2f9;
+  --color-ink: #1c2150;
+  --color-muted: #5a6082;
+  --color-line: #dde3ef;
+
+  /* Feedback */
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fecaca;
+
+  /* Type */
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --tracking-brand: 0.12em;
+  --tracking-eyebrow: 0.22em;
+  --tracking-tagline: 0.3em;
+
+  /* Shape */
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 10px 24px -16px rgb(28 33 80 / 0.4);
+  --shadow-float: 0 18px 40px -20px rgb(28 33 80 / 0.5);
+
+  /* Layout */
+  --spacing-header: 4rem;
+  --container-site: 75rem;
+}

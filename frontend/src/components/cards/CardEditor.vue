@@ -93,26 +93,47 @@ const blockLabel = (b: CardBlock) => BLOCK_BUTTONS.find((x) => x.type === b.type
 </script>
 
 <template>
-  <article class="card-editor" :style="{ '--swatch': card.color || defaultColor }">
-    <header class="card-editor__head">
-      <span class="card-editor__num">{{ index + 1 }}</span>
-      <div class="card-editor__tools">
-        <button type="button" class="mini" :disabled="index === 0" aria-label="Move card up" @click="emit('move', -1)">↑</button>
-        <button type="button" class="mini" :disabled="index === total - 1" aria-label="Move card down" @click="emit('move', 1)">↓</button>
-        <button type="button" class="mini" aria-label="Duplicate card" title="Duplicate" @click="emit('duplicate')">⧉</button>
-        <button type="button" class="mini" :aria-pressed="showExtras" title="Colour & teacher note" @click="showExtras = !showExtras">⋯</button>
-        <button type="button" class="mini mini--danger" aria-label="Delete card" @click="emit('remove')">✕</button>
+  <article
+    class="flex flex-col gap-2.5 rounded-xl border border-l-6 border-line border-l-(--swatch) bg-surface p-3"
+    :style="{ '--swatch': card.color || defaultColor }"
+  >
+    <header class="flex items-center justify-between">
+      <span class="text-sm font-bold text-muted">{{ index + 1 }}</span>
+      <div class="flex gap-1">
+        <button type="button" class="icon-btn-sm" :disabled="index === 0" aria-label="Move card up" @click="emit('move', -1)">↑</button>
+        <button type="button" class="icon-btn-sm" :disabled="index === total - 1" aria-label="Move card down" @click="emit('move', 1)">↓</button>
+        <button type="button" class="icon-btn-sm" aria-label="Duplicate card" title="Duplicate" @click="emit('duplicate')">⧉</button>
+        <button type="button" class="icon-btn-sm" :aria-pressed="showExtras" title="Colour & teacher note" @click="showExtras = !showExtras">⋯</button>
+        <button type="button" class="icon-btn-sm hover:border-danger-soft hover:text-danger" aria-label="Delete card" @click="emit('remove')">✕</button>
       </div>
     </header>
 
-    <div v-for="(block, i) in card.blocks" :key="block.id" class="block">
-      <div class="block__side">
-        <span class="block__icon" :title="blockLabel(block)">{{ ICONS[block.type] }}</span>
-        <button v-if="card.blocks.length > 1" type="button" class="mini" :aria-label="`Move ${blockLabel(block)} up`" :disabled="i === 0" @click="moveBlock(i, -1)">↑</button>
-        <button v-if="card.blocks.length > 1" type="button" class="mini" :aria-label="`Move ${blockLabel(block)} down`" :disabled="i === card.blocks.length - 1" @click="moveBlock(i, 1)">↓</button>
+    <div v-for="(block, i) in card.blocks" :key="block.id" class="grid grid-cols-[auto_1fr_auto] items-start gap-2">
+      <div class="flex flex-col items-center gap-0.5">
+        <span class="grid size-8 place-items-center rounded-lg bg-surface-2 text-xs font-bold" :title="blockLabel(block)">{{ ICONS[block.type] }}</span>
+        <button
+          v-if="card.blocks.length > 1"
+          type="button"
+          class="icon-btn-sm"
+          :aria-label="`Move ${blockLabel(block)} up`"
+          :disabled="i === 0"
+          @click="moveBlock(i, -1)"
+        >
+          ↑
+        </button>
+        <button
+          v-if="card.blocks.length > 1"
+          type="button"
+          class="icon-btn-sm"
+          :aria-label="`Move ${blockLabel(block)} down`"
+          :disabled="i === card.blocks.length - 1"
+          @click="moveBlock(i, 1)"
+        >
+          ↓
+        </button>
       </div>
 
-      <div class="block__body">
+      <div class="flex min-w-0 flex-col gap-1.5">
         <textarea
           v-if="block.type === 'text'"
           v-model="block.text"
@@ -122,14 +143,15 @@ const blockLabel = (b: CardBlock) => BLOCK_BUTTONS.find((x) => x.type === b.type
         />
 
         <template v-else-if="block.type === 'image'">
-          <div class="media-row">
-            <img v-if="block.src" :src="block.src" :alt="block.alt" class="thumb" />
-            <label class="btn btn-small">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <img v-if="block.src" :src="block.src" :alt="block.alt" class="size-13 rounded-md border border-line object-cover" />
+            <label class="btn btn-sm">
               Upload<input type="file" accept="image/*" hidden @change="onImageFile(block, $event)" />
             </label>
             <input
               :value="isDataUrl(block.src) ? '' : block.src"
               type="url"
+              class="flex-[1_1_10rem]"
               placeholder="…or paste an image link"
               @input="block.src = ($event.target as HTMLInputElement).value"
             />
@@ -138,152 +160,65 @@ const blockLabel = (b: CardBlock) => BLOCK_BUTTONS.find((x) => x.type === b.type
         </template>
 
         <template v-else-if="block.type === 'audio'">
-          <div class="media-row">
-            <button type="button" class="btn btn-small" :class="{ recording: recordingId === block.id }" @click="toggleRecording(block)">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              class="btn btn-sm"
+              :class="{ 'border-red-600 bg-red-600 text-white': recordingId === block.id }"
+              @click="toggleRecording(block)"
+            >
               {{ recordingId === block.id ? '■ Stop' : '● Record' }}
             </button>
-            <label class="btn btn-small">
+            <label class="btn btn-sm">
               Upload<input type="file" accept="audio/*" hidden @change="onAudioFile(block, $event)" />
             </label>
             <input
               :value="isDataUrl(block.src) ? '' : block.src"
               type="url"
+              class="flex-[1_1_10rem]"
               placeholder="…or paste an audio link"
               @input="block.src = ($event.target as HTMLInputElement).value"
             />
           </div>
-          <div class="media-row">
-            <input v-model="block.label" type="text" placeholder="Label, e.g. “Listen and repeat”" />
-            <audio v-if="block.src" :src="block.src" controls preload="none" />
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input v-model="block.label" type="text" class="flex-[1_1_10rem]" placeholder="Label, e.g. “Listen and repeat”" />
+            <audio v-if="block.src" :src="block.src" controls preload="none" class="h-8 max-w-full" />
           </div>
         </template>
 
         <template v-else-if="block.type === 'video'">
           <input v-model="block.src" type="url" placeholder="YouTube, Vimeo or video file link" />
-          <small v-if="block.src && !toVideoEmbed(block.src)" class="warn">That doesn't look like a valid link.</small>
+          <small v-if="block.src && !toVideoEmbed(block.src)" class="text-xs text-danger">That doesn't look like a valid link.</small>
         </template>
       </div>
 
-      <button type="button" class="mini mini--danger block__remove" :aria-label="`Remove ${blockLabel(block)}`" @click="removeBlock(i)">✕</button>
+      <button
+        type="button"
+        class="icon-btn-sm hover:border-danger-soft hover:text-danger"
+        :aria-label="`Remove ${blockLabel(block)}`"
+        @click="removeBlock(i)"
+      >
+        ✕
+      </button>
     </div>
 
-    <div class="card-editor__add">
+    <div class="flex flex-wrap items-center gap-1.5 text-xs text-muted">
       <span>Add:</span>
       <button v-for="b in BLOCK_BUTTONS" :key="b.type" type="button" class="chip-btn" @click="addBlock(b.type)">+ {{ b.label }}</button>
     </div>
 
-    <div v-if="showExtras" class="card-editor__extras">
-      <label class="inline-field">
+    <div v-if="showExtras" class="flex flex-col gap-2 border-t border-dashed border-line pt-2">
+      <label class="field-inline">
         Card colour
         <input type="color" :value="card.color || defaultColor" @input="card.color = ($event.target as HTMLInputElement).value" />
         <button v-if="card.color" type="button" class="link-btn" @click="card.color = undefined">use deck colour</button>
       </label>
-      <label class="stacked-field">
+      <label class="field">
         Teacher note
         <input v-model="card.note" type="text" placeholder="Hint, follow-up question, target language…" />
       </label>
     </div>
 
-    <p v-if="error" class="warn" role="alert">{{ error }}</p>
+    <p v-if="error" class="m-0 text-xs text-danger" role="alert">{{ error }}</p>
   </article>
 </template>
-
-<style scoped>
-.card-editor {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--swatch);
-  border-radius: 12px;
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.card-editor__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.card-editor__num {
-  font-weight: 700;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.card-editor__tools {
-  display: flex;
-  gap: 0.25rem;
-}
-.block {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.5rem;
-  align-items: start;
-}
-.block__side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-}
-.block__icon {
-  width: 1.9rem;
-  height: 1.9rem;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--surface-2);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.block__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  min-width: 0;
-}
-.media-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-}
-.media-row input {
-  flex: 1 1 10rem;
-}
-.media-row audio {
-  height: 2rem;
-  max-width: 100%;
-}
-.thumb {
-  width: 3.2rem;
-  height: 3.2rem;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-}
-.recording {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #fff;
-}
-.card-editor__add {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.card-editor__extras {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--line);
-}
-.warn {
-  color: #b91c1c;
-  font-size: 0.8rem;
-  margin: 0;
-}
-</style>

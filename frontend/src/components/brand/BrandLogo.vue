@@ -15,66 +15,29 @@ withDefaults(defineProps<{ layout?: 'horizontal' | 'stacked'; tagline?: boolean;
 </script>
 
 <template>
-  <span class="brand" :class="[`brand--${layout}`, { 'brand--inverse': inverse }]" :style="{ '--mark': `${size}px` }">
-    <LogoMark :size="size" />
-    <span class="brand__text">
-      <span class="brand__name">Think Aloud</span>
-      <span v-if="tagline" class="brand__tagline">Your thoughts into words</span>
+  <span
+    class="inline-flex items-center leading-none"
+    :class="[layout === 'stacked' ? 'flex-col gap-[calc(var(--mark)*0.12)] text-center' : 'gap-[calc(var(--mark)*0.28)]', inverse ? 'text-white' : 'text-navy']"
+    :style="{ '--mark': `${size}px` }"
+  >
+    <LogoMark
+      :size="size"
+      :class="inverse && 'box-content rounded-[calc(var(--mark)*0.22)] bg-white p-[calc(var(--mark)*0.12)]'"
+    />
+    <span class="flex flex-col gap-[0.35em]">
+      <span
+        class="font-brand font-bold tracking-brand whitespace-nowrap uppercase"
+        :class="layout === 'stacked' ? 'text-[calc(var(--mark)*0.2)]' : 'text-[calc(var(--mark)*0.42)]'"
+      >
+        Think Aloud
+      </span>
+      <span
+        v-if="tagline"
+        class="font-brand font-normal tracking-tagline uppercase opacity-90"
+        :class="layout === 'stacked' ? 'mx-auto max-w-[14em] text-[calc(var(--mark)*0.085)] leading-relaxed' : 'text-[calc(var(--mark)*0.18)]'"
+      >
+        Your thoughts into words
+      </span>
     </span>
   </span>
 </template>
-
-<style scoped>
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--mark) * 0.28);
-  color: var(--brand-navy, #2b3189);
-  line-height: 1;
-}
-.brand--stacked {
-  flex-direction: column;
-  text-align: center;
-  gap: calc(var(--mark) * 0.12);
-}
-.brand--inverse {
-  color: #fff;
-}
-/* The mark's navy centre vanishes on dark backgrounds, so give it a white tile. */
-.brand--inverse .logo-mark {
-  box-sizing: content-box;
-  background: #fff;
-  border-radius: calc(var(--mark) * 0.22);
-  padding: calc(var(--mark) * 0.12);
-}
-.brand__text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-}
-.brand__name {
-  font-family: var(--font-brand);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: calc(var(--mark) * 0.42);
-  white-space: nowrap;
-}
-.brand--stacked .brand__name {
-  font-size: calc(var(--mark) * 0.2);
-}
-.brand__tagline {
-  font-family: var(--font-brand);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: calc(var(--mark) * 0.18);
-  opacity: 0.9;
-}
-.brand--stacked .brand__tagline {
-  font-size: calc(var(--mark) * 0.085);
-  max-width: 14em;
-  margin-inline: auto;
-  line-height: 1.6;
-}
-</style>

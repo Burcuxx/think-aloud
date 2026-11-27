@@ -140,71 +140,118 @@ const totalCards = computed(() => deck.value?.stacks.reduce((n, s) => n + s.card
 </script>
 
 <template>
-  <div v-if="!deck && store.loaded" class="container page">
+  <div v-if="!deck && store.loaded" class="container-site page">
     <h1>Deck not found</h1>
     <RouterLink to="/tools/prompt-cards">Back to your decks</RouterLink>
   </div>
 
-  <div v-else-if="deck" class="editor container">
-    <header class="editor__top">
-      <RouterLink to="/tools/prompt-cards" class="back-link">← All decks</RouterLink>
-      <input v-model="deck.title" class="editor__title" aria-label="Deck title" placeholder="Deck title" />
-      <span class="save-state" :class="{ error: store.saveError }" role="status">
+  <div v-else-if="deck" class="container-site pt-5 pb-12">
+    <header class="mb-4 flex flex-wrap items-center gap-3">
+      <RouterLink to="/tools/prompt-cards" class="text-sm no-underline">← All decks</RouterLink>
+      <input
+        v-model="deck.title"
+        class="min-w-0 flex-[1_1_14rem] border-transparent bg-transparent text-2xl font-bold hover:border-line hover:bg-surface focus:border-line focus:bg-surface"
+        aria-label="Deck title"
+        placeholder="Deck title"
+      />
+      <span class="text-xs" :class="store.saveError ? 'text-danger' : 'text-muted'" role="status">
         {{ store.saveError ?? (store.saving ? 'Saving…' : 'Saved') }}
       </span>
       <RouterLink :to="`/tools/prompt-cards/${deck.id}/play`" class="btn btn-primary">▶ Present</RouterLink>
     </header>
 
-    <div class="editor__grid">
-      <section class="editor__panel">
-        <nav class="tabs" role="tablist">
-          <button v-for="t in TABS" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" @click="tab = t.key">{{ t.label }}</button>
+    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section class="overflow-hidden rounded-card border border-line bg-surface">
+        <nav class="flex overflow-x-auto border-b border-line bg-surface-2" role="tablist">
+          <button
+            v-for="t in TABS"
+            :key="t.key"
+            type="button"
+            role="tab"
+            :aria-selected="tab === t.key"
+            class="flex-[1_0_auto] cursor-pointer border-0 border-b-3 border-transparent bg-transparent px-4 py-3 font-semibold text-muted aria-selected:border-navy aria-selected:bg-surface aria-selected:text-navy"
+            @click="tab = t.key"
+          >
+            {{ t.label }}
+          </button>
         </nav>
 
         <!-- CARDS -->
-        <div v-if="tab === 'cards' && stack" class="tab-body">
-          <div class="stack-tabs" role="group" aria-label="Stacks">
-            <div v-for="s in deck.stacks" :key="s.id" class="stack-chip" :class="{ active: s.id === stack.id, off: !s.enabled }" :style="{ '--chip': s.color ?? deck.theme.backBg }">
-              <input type="checkbox" :checked="s.enabled" :aria-label="`Show ${s.name} when presenting`" title="Show when presenting" @change="s.enabled = !s.enabled" />
-              <button type="button" @click="stackId = s.id">{{ s.name }} <small>({{ s.cards.length }})</small></button>
+        <div v-if="tab === 'cards' && stack" class="flex flex-col gap-4 p-4">
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Stacks">
+            <div
+              v-for="s in deck.stacks"
+              :key="s.id"
+              class="inline-flex items-center gap-1 rounded-full border-2 border-(--chip) py-0.5 pr-1 pl-2"
+              :class="{ 'bg-(--chip)/20': s.id === stack.id }"
+              :style="{ '--chip': s.color ?? deck.theme.backBg }"
+            >
+              <input
+                type="checkbox"
+                class="accent-(--chip)"
+                :checked="s.enabled"
+                :aria-label="`Show ${s.name} when presenting`"
+                title="Show when presenting"
+                @change="s.enabled = !s.enabled"
+              />
+              <button
+                type="button"
+                class="cursor-pointer border-0 bg-transparent px-1.5 py-0.5 text-sm font-semibold"
+                :class="{ 'line-through opacity-60': !s.enabled }"
+                @click="stackId = s.id"
+              >
+                {{ s.name }} <small>({{ s.cards.length }})</small>
+              </button>
             </div>
             <button type="button" class="chip-btn" @click="addStack">+ Stack</button>
           </div>
-          <p class="hint">Use several stacks to combine prompts (e.g. <em>who</em> + <em>where</em> + <em>what</em>). Untick a stack to hide it when presenting.</p>
+          <p class="hint">
+            Use several stacks to combine prompts (e.g. <em>who</em> + <em>where</em> + <em>what</em>). Untick a stack to hide it when presenting.
+          </p>
 
-          <fieldset class="stack-settings">
+          <fieldset>
             <legend>Stack settings</legend>
-            <div class="field-row">
-              <label class="stacked-field grow">Name <input v-model="stack.name" type="text" /></label>
-              <label class="stacked-field" style="width: 7rem">Back label <input v-model="stack.backLabel" type="text" maxlength="12" placeholder="? or emoji" /></label>
-              <label class="stacked-field">
+            <div class="flex flex-wrap items-end gap-3">
+              <label class="field flex-[1_1_12rem]">Name <input v-model="stack.name" type="text" /></label>
+              <label class="field w-28">Back label <input v-model="stack.backLabel" type="text" maxlength="12" placeholder="? or emoji" /></label>
+              <label class="field">
                 Back colour
-                <span class="inline-field">
-                  <input type="color" :value="stack.color ?? deck.theme.backBg" @input="stack.color = ($event.target as HTMLInputElement).value" />
+                <span class="field-inline">
+                  <input
+                    type="color"
+                    :value="stack.color ?? deck.theme.backBg"
+                    @input="stack.color = ($event.target as HTMLInputElement).value"
+                  />
                   <button v-if="stack.color" type="button" class="link-btn" @click="stack.color = undefined">reset</button>
                 </span>
               </label>
             </div>
-            <div class="field-row">
-              <label class="inline-field">
+            <div class="flex flex-wrap items-end gap-3">
+              <label class="field-inline">
                 Number of cards
-                <input v-model.number="countInput" type="number" min="0" max="200" style="width: 5rem" @keydown.enter="applyCount" />
-                <button type="button" class="btn btn-small" :disabled="countInput === stack.cards.length" @click="applyCount">Set</button>
+                <input v-model.number="countInput" type="number" min="0" max="200" class="w-20" @keydown.enter="applyCount" />
+                <button type="button" class="btn btn-sm" :disabled="countInput === stack.cards.length" @click="applyCount">Set</button>
               </label>
-              <button v-if="deck.stacks.length > 1" type="button" class="link-btn danger" @click="removeStack">Delete stack</button>
+              <button v-if="deck.stacks.length > 1" type="button" class="link-btn text-danger" @click="removeStack">Delete stack</button>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Quick add</legend>
-            <textarea v-model="bulkText" rows="4" placeholder="Paste or type prompts — one per line.&#10;e.g.&#10;Describe your favourite place&#10;What did you do last weekend?" />
-            <div class="field-row">
-              <button type="button" class="btn btn-small btn-primary" :disabled="!bulkCount" @click="addBulk(false)">Add {{ bulkCount || '' }} card{{ bulkCount === 1 ? '' : 's' }}</button>
-              <button type="button" class="btn btn-small" :disabled="!bulkCount" @click="addBulk(true)">Replace stack</button>
+            <textarea
+              v-model="bulkText"
+              rows="4"
+              placeholder="Paste or type prompts — one per line.&#10;e.g.&#10;Describe your favourite place&#10;What did you do last weekend?"
+            />
+            <div class="flex flex-wrap gap-3">
+              <button type="button" class="btn btn-sm btn-primary" :disabled="!bulkCount" @click="addBulk(false)">
+                Add {{ bulkCount || '' }} card{{ bulkCount === 1 ? '' : 's' }}
+              </button>
+              <button type="button" class="btn btn-sm" :disabled="!bulkCount" @click="addBulk(true)">Replace stack</button>
             </div>
           </fieldset>
 
-          <div class="card-list">
+          <div class="flex flex-col gap-2.5">
             <CardEditor
               v-for="(card, i) in stack.cards"
               :key="card.id"
@@ -216,247 +263,84 @@ const totalCards = computed(() => deck.value?.stacks.reduce((n, s) => n + s.card
               @duplicate="duplicateCard(i)"
               @move="moveCard(i, $event)"
             />
-            <button type="button" class="add-card" @click="stack.cards.push(createCard())">+ Add card</button>
+            <button
+              type="button"
+              class="cursor-pointer rounded-xl border-2 border-dashed border-line bg-transparent p-3.5 text-muted hover:border-navy hover:text-navy"
+              @click="stack.cards.push(createCard())"
+            >
+              + Add card
+            </button>
           </div>
         </div>
 
         <!-- DESIGN -->
-        <div v-else-if="tab === 'design'" class="tab-body">
+        <div v-else-if="tab === 'design'" class="p-4">
           <ThemeEditor :theme="deck.theme" />
         </div>
 
         <!-- PLAY -->
-        <div v-else-if="tab === 'play'" class="tab-body">
+        <div v-else-if="tab === 'play'" class="flex flex-col gap-4 p-4">
           <fieldset>
             <legend>How cards flip</legend>
-            <label v-for="f in FLOWS" :key="f.key" class="radio-card" :class="{ selected: deck.play.flow === f.key }">
-              <input v-model="deck.play.flow" type="radio" :value="f.key" name="flow" />
+            <label
+              v-for="f in FLOWS"
+              :key="f.key"
+              class="flex cursor-pointer items-start gap-2.5 rounded-control border px-3 py-2.5"
+              :class="deck.play.flow === f.key ? 'border-navy bg-navy/5' : 'border-line'"
+            >
+              <input v-model="deck.play.flow" type="radio" :value="f.key" name="flow" class="mt-1" />
               <span><strong>{{ f.title }}</strong><br /><small>{{ f.text }}</small></span>
             </label>
           </fieldset>
           <fieldset>
             <legend>Each round</legend>
-            <label class="inline-field"><input v-model="deck.play.shuffle" type="checkbox" /> Shuffle cards</label>
-            <label class="inline-field">
+            <label class="field-inline"><input v-model="deck.play.shuffle" type="checkbox" /> Shuffle cards</label>
+            <label class="field-inline">
               Draw
-              <input v-model.number="deck.play.drawCount" type="number" min="0" max="200" style="width: 5rem" />
+              <input v-model.number="deck.play.drawCount" type="number" min="0" max="200" class="w-20" />
               cards per stack <small class="hint">(0 = all)</small>
             </label>
-            <label class="inline-field">
+            <label class="field-inline">
               Speaking timer
-              <input v-model.number="deck.play.timerSeconds" type="number" min="0" max="600" step="5" style="width: 5rem" />
+              <input v-model.number="deck.play.timerSeconds" type="number" min="0" max="600" step="5" class="w-20" />
               seconds <small class="hint">(0 = off)</small>
             </label>
           </fieldset>
           <fieldset>
             <legend>Display</legend>
-            <label class="inline-field"><input v-model="deck.play.showProgress" type="checkbox" /> Show progress (3 / 10)</label>
-            <label class="inline-field"><input v-model="deck.play.showNotes" type="checkbox" /> Show teacher notes on cards</label>
+            <label class="field-inline"><input v-model="deck.play.showProgress" type="checkbox" /> Show progress (3 / 10)</label>
+            <label class="field-inline"><input v-model="deck.play.showNotes" type="checkbox" /> Show teacher notes on cards</label>
           </fieldset>
         </div>
 
         <!-- DETAILS -->
-        <div v-else class="tab-body">
-          <label class="stacked-field">Description <textarea v-model="deck.description" rows="3" placeholder="How to use this deck in class" /></label>
-          <div class="field-row">
-            <label class="stacked-field">Level <input v-model="deck.level" type="text" placeholder="e.g. A2, B1, Year 5" /></label>
-            <label class="stacked-field grow">Tags <input v-model="tagsText" type="text" placeholder="speaking, warm-up, past simple" /></label>
+        <div v-else class="flex flex-col gap-4 p-4">
+          <label class="field">Description <textarea v-model="deck.description" rows="3" placeholder="How to use this deck in class" /></label>
+          <div class="flex flex-wrap items-end gap-3">
+            <label class="field">Level <input v-model="deck.level" type="text" placeholder="e.g. A2, B1, Year 5" /></label>
+            <label class="field flex-[1_1_12rem]">Tags <input v-model="tagsText" type="text" placeholder="speaking, warm-up, past simple" /></label>
           </div>
           <fieldset>
             <legend>Share &amp; back up</legend>
             <p class="hint">Download the deck as a file to back it up or send it to a colleague. They can import it from the deck library.</p>
-            <button type="button" class="btn btn-small" @click="exportDeck">Download deck file</button>
+            <button type="button" class="btn btn-sm self-start" @click="exportDeck">Download deck file</button>
           </fieldset>
-          <button type="button" class="btn btn-small btn-danger" @click="deleteDeck">Delete deck</button>
+          <button type="button" class="btn btn-sm btn-danger" @click="deleteDeck">Delete deck</button>
         </div>
       </section>
 
-      <aside class="editor__preview" :style="previewStyle" aria-label="Live preview">
-        <div class="preview__head">
+      <aside
+        class="-order-1 flex flex-col gap-3 rounded-card bg-(--page-bg) px-4 pt-4 pb-5 font-(family-name:--card-font) text-(--play-ink) shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:order-none"
+        :style="previewStyle"
+        aria-label="Live preview"
+      >
+        <div class="flex justify-between font-sans text-xs">
           <strong>Live preview</strong>
           <span>{{ deck.stacks.length }} stack{{ deck.stacks.length === 1 ? '' : 's' }} · {{ totalCards }} cards</span>
         </div>
         <CardStack v-if="stack" :key="stack.id" :stack="stack" :play="deck.play" :theme="deck.theme" />
-        <p class="preview__hint">Click the card to try it.</p>
+        <p class="m-0 text-center font-sans text-xs opacity-60">Click the card to try it.</p>
       </aside>
     </div>
   </div>
 </template>
-
-<style scoped>
-.editor {
-  padding-block: 1.25rem 3rem;
-}
-.editor__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-.editor__title {
-  flex: 1 1 14rem;
-  min-width: 0;
-  font-family: inherit;
-  color: inherit;
-  font-size: 1.4rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 0.3rem 0.5rem;
-  border-radius: 8px;
-}
-.editor__title:hover,
-.editor__title:focus {
-  border-color: var(--line);
-  background: var(--surface);
-}
-.save-state {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.save-state.error {
-  color: #b91c1c;
-}
-.editor__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 1.5rem;
-  align-items: start;
-}
-@media (max-width: 900px) {
-  .editor__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .editor__preview {
-    order: -1;
-    position: static !important;
-  }
-}
-.editor__panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.tabs {
-  display: flex;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-2);
-}
-.tabs button {
-  flex: 1 0 auto;
-  padding: 0.8rem 1rem;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-}
-.tabs button[aria-selected='true'] {
-  color: var(--brand);
-  border-bottom-color: var(--brand);
-  background: var(--surface);
-}
-.tab-body {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.stack-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.stack-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.3rem 0.2rem 0.55rem;
-  border-radius: 999px;
-  border: 2px solid var(--chip);
-}
-.stack-chip.active {
-  background: color-mix(in srgb, var(--chip) 18%, transparent);
-}
-.stack-chip.off button {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-.stack-chip input {
-  accent-color: var(--chip);
-}
-.stack-chip button {
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0.15rem 0.35rem;
-}
-.card-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.add-card {
-  border: 2px dashed var(--line);
-  background: none;
-  border-radius: 12px;
-  padding: 0.9rem;
-  font: inherit;
-  color: var(--muted);
-  cursor: pointer;
-}
-.add-card:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-.radio-card {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  cursor: pointer;
-}
-.radio-card.selected {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 6%, transparent);
-}
-.editor__preview {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
-  background: var(--page-bg);
-  color: var(--play-ink);
-  border-radius: 16px;
-  padding: 1rem 1rem 1.25rem;
-  font-family: var(--card-font);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
-}
-.preview__head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-family: var(--font-ui);
-}
-.preview__hint {
-  text-align: center;
-  font-size: 0.75rem;
-  opacity: 0.6;
-  margin: 0;
-  font-family: var(--font-ui);
-}
-.danger {
-  color: #b91c1c;
-}
-</style>

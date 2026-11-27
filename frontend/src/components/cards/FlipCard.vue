@@ -17,7 +17,7 @@ function onKey(e: KeyboardEvent) {
 
 <template>
   <div
-    class="flip-card"
+    class="aspect-(--card-ratio,5/7) w-full cursor-pointer rounded-(--card-radius,16px) outline-offset-6 perspective-[1400px] focus-visible:outline-3 focus-visible:outline-(--deck-accent,var(--color-sky))"
     role="button"
     tabindex="0"
     :aria-label="props.label"
@@ -25,53 +25,11 @@ function onKey(e: KeyboardEvent) {
     @keydown="onKey"
   >
     <div
-      class="flip-card__inner"
+      class="relative size-full transition-transform duration-(--flip-ms,600ms) ease-[cubic-bezier(0.4,0.2,0.2,1)] transform-3d motion-reduce:duration-1"
       :style="{ transform: `rotate${props.axis.toUpperCase()}(${props.turns * 180}deg)` }"
     >
-      <div class="flip-card__face flip-card__face--front"><slot name="front" /></div>
-      <div class="flip-card__face flip-card__face--back" :class="`axis-${props.axis}`"><slot name="back" /></div>
+      <div class="absolute inset-0 overflow-hidden rounded-(--card-radius,16px) shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35),0_2px_6px_rgb(15_23_42/0.12)] backface-hidden"><slot name="front" /></div>
+      <div class="absolute inset-0 overflow-hidden rounded-(--card-radius,16px) shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35),0_2px_6px_rgb(15_23_42/0.12)] backface-hidden" :class="props.axis === 'x' ? 'rotate-x-180' : 'rotate-y-180'"><slot name="back" /></div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.flip-card {
-  perspective: 1400px;
-  aspect-ratio: var(--card-ratio, 5 / 7);
-  width: 100%;
-  cursor: pointer;
-  border-radius: var(--card-radius, 16px);
-  outline-offset: 6px;
-  -webkit-tap-highlight-color: transparent;
-}
-.flip-card:focus-visible {
-  outline: 3px solid var(--deck-accent, #1a9de1);
-}
-.flip-card__inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform var(--flip-ms, 600ms) cubic-bezier(0.4, 0.2, 0.2, 1);
-}
-.flip-card__face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: var(--card-radius, 16px);
-  overflow: hidden;
-  box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.35), 0 2px 6px rgb(15 23 42 / 0.12);
-}
-.flip-card__face--back.axis-y {
-  transform: rotateY(180deg);
-}
-.flip-card__face--back.axis-x {
-  transform: rotateX(180deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .flip-card__inner {
-    transition-duration: 1ms;
-  }
-}
-</style>

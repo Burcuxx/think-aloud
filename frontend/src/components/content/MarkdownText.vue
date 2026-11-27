@@ -9,26 +9,8 @@ const html = computed(() => DOMPurify.sanitize(marked.parse(props.source, { asyn
 </script>
 
 <template>
-  <div class="markdown" v-html="html" />
+  <div
+    class="text-[1.05rem] leading-[1.7] [&_blockquote]:my-6 [&_blockquote]:rounded-r-lg [&_blockquote]:border-l-4 [&_blockquote]:border-magenta [&_blockquote]:bg-surface [&_blockquote]:px-5 [&_blockquote]:py-2 [&_h2]:mt-8 [&_h2]:text-[1.4rem] [&_img]:rounded-xl [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-4 [&_ul]:list-disc [&_ul]:pl-6"
+    v-html="html"
+  />
 </template>
-
-<style scoped>
-.markdown {
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-.markdown :deep(h2) {
-  margin-top: 2rem;
-  font-size: 1.4rem;
-}
-.markdown :deep(blockquote) {
-  margin: 1.5rem 0;
-  padding: 0.5rem 1.25rem;
-  border-left: 4px solid var(--sun);
-  background: var(--surface);
-  border-radius: 0 8px 8px 0;
-}
-.markdown :deep(img) {
-  border-radius: 12px;
-}
-</style>
