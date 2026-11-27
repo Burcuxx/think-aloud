@@ -33,6 +33,8 @@ services:
       - uploads:/directus/uploads
     environment:
       SECRET: ${SECRET}
+      # Open Innovation Grant / paid license key (leave empty to run the free Core tier)
+      LICENSE_KEY: ${LICENSE_KEY:-}
       PUBLIC_URL: ${PUBLIC_URL}
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
