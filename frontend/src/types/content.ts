@@ -1,25 +1,4 @@
-/**
- * Editorial content coming from the CMS (blog, about page, tool listings).
- *
- * Rich text uses a small block format (paragraph / heading / list / quote with
- * styled text runs). It mirrors the JSON that block-based CMS editors such as
- * Strapi's "Blocks" field produce, so the frontend can render CMS content
- * without shipping raw HTML.
- */
-
-export interface TextRun {
-  text: string
-  bold?: boolean
-  italic?: boolean
-}
-
-export type RichTextNode =
-  | { type: 'paragraph'; children: TextRun[] }
-  | { type: 'heading'; level: 2 | 3; children: TextRun[] }
-  | { type: 'quote'; children: TextRun[] }
-  | { type: 'list'; format: 'ordered' | 'unordered'; items: TextRun[][] }
-
-export type RichText = RichTextNode[]
+/** Editorial content (blog, about page, tool listings). Long text is Markdown. */
 
 export interface Author {
   name: string
@@ -36,7 +15,8 @@ export interface BlogPost {
   tags: string[]
   author: Author
   publishedAt: string
-  body: RichText
+  /** Markdown */
+  body: string
 }
 
 export type BlogPostSummary = Omit<BlogPost, 'body'>
@@ -51,7 +31,8 @@ export interface TeamMember {
 export interface AboutPage {
   title: string
   intro: string
-  body: RichText
+  /** Markdown */
+  body: string
   team: TeamMember[]
 }
 

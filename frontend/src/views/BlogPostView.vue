@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { contentApi } from '@/api/content'
-import RichText from '@/components/content/RichText.vue'
+import MarkdownText from '@/components/content/MarkdownText.vue'
 import { useAsync } from '@/composables/useAsync'
 import { formatDate } from '@/utils/format'
 
@@ -22,7 +22,7 @@ const { data: post, loading, error } = useAsync(() => contentApi.getPost(props.s
         </p>
       </header>
       <img v-if="post.coverImage" :src="post.coverImage" alt="" class="cover" />
-      <RichText :nodes="post.body" />
+      <MarkdownText :source="post.body" />
     </template>
     <template v-else>
       <h1>Post not found</h1>

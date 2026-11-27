@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { contentApi } from '@/api/content'
-import RichText from '@/components/content/RichText.vue'
+import MarkdownText from '@/components/content/MarkdownText.vue'
 import { useAsync } from '@/composables/useAsync'
 
 const { data: about, loading, error } = useAsync(() => contentApi.getAbout())
@@ -14,7 +14,7 @@ const { data: about, loading, error } = useAsync(() => contentApi.getAbout())
       <p class="eyebrow">About us</p>
       <h1>{{ about.title }}</h1>
       <p class="intro">{{ about.intro }}</p>
-      <RichText :nodes="about.body" />
+      <MarkdownText :source="about.body" />
       <h2 v-if="about.team.length">The team</h2>
       <ul class="team">
         <li v-for="m in about.team" :key="m.name" class="member">

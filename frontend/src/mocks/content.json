@@ -1,0 +1,56 @@
+{
+  "team": [
+    {
+      "name": "Marchéta Scalpello",
+      "role": "Teacher",
+      "bio": "Language teacher and creator of Think Aloud."
+    }
+  ],
+  "tools": [
+    {
+      "slug": "prompt-cards",
+      "name": "Prompt cards",
+      "summary": "Flip-card decks with text, pictures, audio or video. Several stacks, your colours and fonts.",
+      "icon": "🃏",
+      "route": "/tools/prompt-cards",
+      "status": "live"
+    },
+    { "slug": "spinner", "name": "Spinner wheel", "summary": "Spin to pick a student, topic or task.", "icon": "🎡", "route": null, "status": "coming-soon" },
+    { "slug": "talk-timer", "name": "Talk timer", "summary": "Visual speaking timer with turn-taking.", "icon": "⏱️", "route": null, "status": "coming-soon" },
+    { "slug": "word-sort", "name": "Word sort", "summary": "Drag words into categories, live on the board.", "icon": "🧩", "route": null, "status": "coming-soon" }
+  ],
+  "posts": [
+    {
+      "slug": "getting-students-talking-with-prompt-cards",
+      "title": "Getting students talking with prompt cards",
+      "excerpt": "Five low-prep ways to turn a stack of cards into twenty minutes of real speaking practice.",
+      "tags": ["speaking", "activities"],
+      "author": "Marchéta Scalpello",
+      "publishedAt": "2026-11-10",
+      "body": "Prompt cards are one of the simplest tools in a language classroom, and one of the most flexible. Here are five ways we use them every week.\n\n## 1. Hot seat\n\nOne student flips a card and has **30 seconds** to answer. Turn on the timer in the deck settings to keep the pace up.\n\n## 2. Story chains\n\nUse several stacks (who / where / what) and ask pairs to build a story from one card of each. Switch on a \"twist\" stack when they are ready for more.\n\n## 3–5. And more\n\n- Picture description with image cards\n- Listening prompts with audio cards\n- Debate starters with a two-stack \"for / against\" deck\n\n> *The best prompt is one the students want to answer.*"
+    },
+    {
+      "slug": "designing-accessible-classroom-materials",
+      "title": "Designing accessible classroom materials",
+      "excerpt": "Fonts, colours and contrast choices that help every learner read your slides and cards.",
+      "tags": ["accessibility", "design"],
+      "author": "Marchéta Scalpello",
+      "publishedAt": "2026-10-28",
+      "body": "A few small choices make a big difference for learners with dyslexia or low vision.\n\n1. Use a readable font such as Lexend, Atkinson Hyperlegible or OpenDyslexic.\n2. Keep strong contrast between text and background.\n3. Left-align longer prompts; centre only short ones.\n\nAll of these are one click away in the prompt card theme editor."
+    },
+    {
+      "slug": "why-we-built-think-aloud",
+      "title": "Why we built Think Aloud",
+      "excerpt": "Teachers told us they wanted tools that adapt to their class — not the other way round.",
+      "tags": ["news"],
+      "author": "Marchéta Scalpello",
+      "publishedAt": "2026-10-01",
+      "body": "Every class is different. Think Aloud is a growing set of tools that you shape around your learners: your words, your pictures, your colours."
+    }
+  ],
+  "about": {
+    "title": "About Think Aloud",
+    "intro": "We are language teachers building the online tools we always wanted in our own classrooms.",
+    "body": "Think Aloud started as a handful of printable speaking cards. Now it is a place where teachers can build, customise and share interactive activities that get students producing language.\n\n## What we believe\n\n- Tools should adapt to teachers, not the other way round.\n- Accessible design is good design.\n- Speaking practice should feel like play."
+  }
+}
