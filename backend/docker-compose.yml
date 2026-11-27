@@ -1,0 +1,72 @@
+# Think Aloud CMS: Directus + PostgreSQL.
+# STATUS: draft. Directus 12 without a license key blocks filtered permission rules,
+# so 'public can read published posts only' fails in setup. The CMS choice is still open.
+#   1. cp .env.example .env   (then change the passwords)
+#   2. docker compose up -d
+#   3. docker compose run --rm setup   (first time only: creates tables, permissions and sample content)
+#   4. Open http://localhost:8055 and sign in with ADMIN_EMAIL / ADMIN_PASSWORD
+services:
+  database:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  directus:
+    image: directus/directus:12.6.1
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8055:8055"
+    volumes:
+      - uploads:/directus/uploads
+    environment:
+      SECRET: ${SECRET}
+      PUBLIC_URL: ${PUBLIC_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8055/server/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # One-off: docker compose run --rm setup
+  setup:
+    image: node:22-alpine
+    profiles: ["setup"]
+    depends_on:
+      directus:
+        condition: service_healthy
+    working_dir: /setup
+    volumes:
+      - ./setup.mjs:/setup/setup.mjs:ro
+      - ../frontend/src/mocks/content.json:/setup/content.json:ro
+    environment:
+      DIRECTUS_URL: http://directus:8055
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    command: ["node", "setup.mjs"]
+
+volumes:
+  db-data:
+  uploads:
