@@ -89,6 +89,6 @@ export const about: AboutPage = {
     },
   ],
   team: [
-    { name: 'Your name here', role: 'Founder & teacher', bio: 'Edit this in the CMS once it is connected.' },
+    { name: 'Marchéta Scalpello', role: 'Teacher', bio: 'Language teacher and creator of Think Aloud.' },
   ],
 }
