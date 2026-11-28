@@ -13,7 +13,7 @@ defineProps<{ label: string; name?: string; color?: string; pattern: BackPattern
     <div
       class="flex size-full flex-col items-center justify-center gap-2 rounded-[calc(var(--card-radius)*0.7)] border-2 border-(--back-text)/55 text-center"
     >
-      <span class="text-[clamp(1.5rem,14cqw,4rem)] leading-tight font-bold break-words">{{ label || '?' }}</span>
+      <span class="text-[clamp(0.7rem,16cqw,4rem)] leading-tight font-bold break-words">{{ label || '?' }}</span>
       <span v-if="name" class="text-sm tracking-widest uppercase opacity-85">{{ name }}</span>
     </div>
     <span v-if="remaining !== undefined" class="absolute right-[6%] bottom-[4%] text-xs opacity-80">{{ remaining }} left</span>

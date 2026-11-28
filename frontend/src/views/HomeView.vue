@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { contentApi } from '@/api/content'
+import HeroCards from '@/components/brand/HeroCards.vue'
 import PostCard from '@/components/content/PostCard.vue'
 import { useAsync } from '@/composables/useAsync'
 
 const { data: tools } = useAsync(() => contentApi.listTools())
 
-// Decorative cards in the hero (dotted card-back look).
-const heroCard = 'absolute grid aspect-5/7 w-[150px] place-items-center rounded-[18px] text-center font-bold shadow-float'
-const dotted = 'bg-[radial-gradient(rgb(255_255_255/0.2)_2px,transparent_2.6px)] bg-size-[16px_16px] text-xl text-white'
 const { data: posts } = useAsync(async () => (await contentApi.listPosts()).slice(0, 3))
 </script>
 
@@ -30,13 +28,7 @@ const { data: posts } = useAsync(async () => (await contentApi.listPosts()).slic
           <RouterLink to="/tools" class="btn">All tools</RouterLink>
         </div>
       </div>
-      <div class="relative h-75" aria-hidden="true">
-        <div :class="[heroCard, dotted, 'top-8 left-[6%] -rotate-10 bg-magenta']">Who?</div>
-        <div :class="[heroCard, dotted, 'top-5 left-[30%] rotate-3 bg-sky']">Where?</div>
-        <div :class="[heroCard, 'top-12 left-[54%] rotate-12 border-3 border-navy bg-white p-4 text-[1.05rem] leading-snug text-navy']">
-          a nervous chef<br /><small class="font-medium text-muted">…at a wedding</small>
-        </div>
-      </div>
+      <HeroCards />
     </div>
   </section>
 
@@ -45,12 +37,12 @@ const { data: posts } = useAsync(async () => (await contentApi.listPosts()).slic
       <h2 class="m-0">Teacher tools</h2>
       <RouterLink to="/tools">See all →</RouterLink>
     </div>
-    <ul class="grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4 p-0">
+    <ul class="grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-4">
       <li
         v-for="t in tools ?? []"
         :key="t.slug"
-        class="relative rounded-card border border-line bg-surface p-5"
-        :class="{ 'opacity-70': t.status !== 'live' }"
+        class="relative rounded-card border bg-surface p-4 sm:p-5"
+        :class="t.status === 'live' ? 'border-line transition hover:-translate-y-0.5 hover:shadow-card' : 'border-dashed border-line opacity-70'"
       >
         <span class="text-3xl" aria-hidden="true">{{ t.icon }}</span>
         <h3 class="my-1.5 text-lg">
