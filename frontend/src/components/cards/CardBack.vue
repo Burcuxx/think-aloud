@@ -14,9 +14,10 @@ defineProps<{ label: string; name?: string; color?: string; pattern: BackPattern
       class="flex size-full flex-col items-center justify-center gap-2 rounded-[calc(var(--card-radius)*0.7)] border-2 border-(--back-text)/55 text-center"
     >
       <span class="text-[clamp(0.7rem,16cqw,4rem)] leading-tight font-bold break-words">{{ label || '?' }}</span>
-      <span v-if="name" class="text-sm tracking-widest uppercase opacity-85">{{ name }}</span>
+      <!-- Explicit spaces: Vue drops the line breaks, and assistive tech would read "WHOWho?" -->
+      {{ ' ' }}<span v-if="name" class="text-sm tracking-widest uppercase opacity-85">{{ name }}</span>
     </div>
-    <span v-if="remaining !== undefined" class="absolute right-[6%] bottom-[4%] text-xs opacity-80">{{ remaining }} left</span>
+    {{ ' ' }}<span v-if="remaining !== undefined" class="absolute right-[6%] bottom-[4%] text-xs opacity-80">{{ remaining }} left</span>
   </div>
 </template>
 

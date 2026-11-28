@@ -21,7 +21,7 @@ const { data: posts, loading, error } = useAsync(() => contentApi.listPosts(tag.
     <p v-else-if="error" class="text-muted">{{ error }}</p>
     <p v-else-if="!posts?.length" class="text-muted">No posts yet.</p>
     <div class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4">
-      <PostCard v-for="p in posts ?? []" :key="p.id" :post="p" />
+      <PostCard v-for="p in posts ?? []" :key="p.id" :post="p" :heading-level="2" />
     </div>
   </div>
 </template>

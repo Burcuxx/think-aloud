@@ -22,7 +22,9 @@
   --color-surface-2: #eef2f9;
   --color-ink: #1c2150;
   --color-muted: #5a6082;
-  --color-line: #dde3ef;
+  --color-line: #dde3ef; /* decorative dividers only */
+  --color-field: #767f9c; /* form field and switch borders: 3.97:1 on white (WCAG 1.4.11) */
+  --color-sky-text: #1276b6; /* sky when used as text: 4.6:1 on page */
 
   /* Feedback */
   --color-danger: #b91c1c;

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import CardStack from '@/components/cards/CardStack.vue'
 import PlayTimer from '@/components/cards/PlayTimer.vue'
+import { setPageTitle } from '@/router'
 import { useDecksStore } from '@/stores/decks'
 import { ensureFontLoaded } from '@/utils/fonts'
 import { readableOn, themeVars } from '@/utils/theme'
@@ -13,6 +14,7 @@ const router = useRouter()
 
 onMounted(() => store.load())
 const deck = computed(() => store.byId(props.id))
+watch(() => deck.value?.title, () => { const d = deck.value; if (d) setPageTitle(d.title) }, { immediate: true })
 watch(() => deck.value?.theme.font, (f) => f && ensureFontLoaded(f), { immediate: true })
 
 // Buttons sit on the teacher's chosen background, so they take its ink colour.

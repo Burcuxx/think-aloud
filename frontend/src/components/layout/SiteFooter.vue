@@ -8,9 +8,9 @@ import BrandLogo from '@/components/brand/BrandLogo.vue'
     <div class="container-site flex flex-wrap items-center justify-between gap-5">
       <BrandLogo :size="36" tagline inverse />
       <nav aria-label="Footer" class="flex flex-wrap gap-5">
-        <RouterLink to="/tools" class="text-white no-underline hover:underline">Teacher tools</RouterLink>
-        <RouterLink to="/blog" class="text-white no-underline hover:underline">Blog</RouterLink>
-        <RouterLink to="/about" class="text-white no-underline hover:underline">About us</RouterLink>
+        <RouterLink to="/tools" class="inline-block py-1 text-white no-underline hover:underline focus-visible:outline-white">Teacher tools</RouterLink>
+        <RouterLink to="/blog" class="inline-block py-1 text-white no-underline hover:underline focus-visible:outline-white">Blog</RouterLink>
+        <RouterLink to="/about" class="inline-block py-1 text-white no-underline hover:underline focus-visible:outline-white">About us</RouterLink>
       </nav>
       <p class="m-0 basis-full text-xs opacity-70">
         © {{ new Date().getFullYear() }} Think Aloud. The Think Aloud name and logo are trademarks of their owner.

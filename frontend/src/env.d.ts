@@ -8,6 +8,7 @@ interface ImportMetaEnv {
 declare module 'vue-router' {
   interface RouteMeta {
     immersive?: boolean
+    title?: string
   }
 }
 export {}

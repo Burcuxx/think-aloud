@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useStackPlayer } from '@/composables/useStackPlayer'
-import type { DeckTheme, PlaySettings, Stack } from '@/types/deck'
+import type { DeckTheme, PlaySettings, PromptCard, Stack } from '@/types/deck'
 import CardFaceView from './CardFaceView.vue'
 import FlipCard from './FlipCard.vue'
 
@@ -42,11 +42,30 @@ defineExpose({ next, prev: player.prev, reset: player.reset })
 const roundBtn =
   'size-10 cursor-pointer rounded-full border border-(--play-ink,var(--color-ink))/25 bg-(--play-ink,var(--color-ink))/6 text-[0.95rem] text-(--play-ink,inherit) hover:bg-(--play-ink,var(--color-ink))/14'
 
+function visibleFace() {
+  return player.turns.value % 2 === 0 ? player.faces.front : player.faces.back
+}
+
+/** What the visible face says, so the accessible name matches what sighted users read (WCAG 2.5.3). */
+function cardText(card: PromptCard | null, withNote = false): string {
+  if (!card) return ''
+  const parts = card.blocks.map((b) => (b.type === 'text' ? b.text : b.type === 'image' ? b.alt : b.type === 'audio' ? b.label : ''))
+  if (withNote && card.note) parts.push(card.note)
+  return parts.filter(Boolean).join('. ')
+}
+
 const label = computed(() => {
-  if (player.finished.value) return `${props.stack.name}: end of stack. Activate to restart.`
-  if (player.showingPrompt.value) return `${props.stack.name}: card ${player.position.value} of ${player.total.value}. Activate for the next card.`
-  return `${props.stack.name}: face-down card. Activate to flip.`
+  if (player.finished.value) return `End of stack. Click to shuffle & restart. ${props.stack.name}.`
+  if (player.showingPrompt.value)
+    return `${cardText(continuous.value ? (visibleFace() as PromptCard) : player.current.value, props.play.showNotes) || 'Card'}. ${props.stack.name}: card ${player.position.value} of ${player.total.value}. Activate for the next card.`
+  // Same order as the card back shows it: label, stack name, cards left.
+  return `${props.stack.backLabel || '?'} ${props.stack.name} ${remaining.value} left. Face-down card, activate to flip.`
 })
+
+// Read out each new prompt for screen-reader users, who can't see the flip.
+const announcement = computed(() =>
+  player.showingPrompt.value ? `${props.stack.name}: ${cardText(continuous.value ? (visibleFace() as PromptCard) : player.current.value)}` : '',
+)
 </script>
 
 <template>
@@ -110,6 +129,8 @@ const label = computed(() => {
         </FlipCard>
       </TransitionGroup>
     </div>
+
+    <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
     <div class="flex justify-center gap-2">
       <button type="button" :class="roundBtn" aria-label="Previous card" title="Previous" @click="player.prev()">◀</button>

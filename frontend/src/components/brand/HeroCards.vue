@@ -31,7 +31,7 @@ const vars = themeVars({ ...DEFAULT_THEME, radius: 16, flipMs: 550 })
   <div class="mx-auto w-full max-w-md" :style="vars">
     <div class="grid grid-cols-3 gap-3 sm:gap-4">
       <div v-for="(s, i) in STACKS" :key="s.label" :class="['transition-transform', i === 0 ? 'md:-rotate-6' : i === 2 ? 'md:rotate-6 md:translate-y-2' : 'md:-translate-y-2']">
-        <FlipCard :turns="cards[i]!.turns" :label="`${s.label} card. Tap to flip.`" @activate="flip(i)">
+        <FlipCard :turns="cards[i]!.turns" :label="cards[i]!.turns % 2 ? `${cards[i]!.text}. ${s.label} card, tap to turn over.` : `${s.label} card, tap to flip.`" @activate="flip(i)">
           <template #front>
             <CardBack :label="s.label" :color="s.color" pattern="dots" />
           </template>
@@ -47,5 +47,6 @@ const vars = themeVars({ ...DEFAULT_THEME, radius: 16, flipMs: 550 })
       </div>
     </div>
     <p class="mt-4 mb-0 text-center text-sm text-muted">Tap the cards to build a story.</p>
+    <p class="sr-only" aria-live="polite">{{ cards.filter((c) => c.turns % 2).map((c) => c.text).join(', ') }}</p>
   </div>
 </template>

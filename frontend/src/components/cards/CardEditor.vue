@@ -103,7 +103,7 @@ const blockLabel = (b: CardBlock) => BLOCK_BUTTONS.find((x) => x.type === b.type
         <button type="button" class="icon-btn-sm" :disabled="index === 0" aria-label="Move card up" @click="emit('move', -1)">↑</button>
         <button type="button" class="icon-btn-sm" :disabled="index === total - 1" aria-label="Move card down" @click="emit('move', 1)">↓</button>
         <button type="button" class="icon-btn-sm" aria-label="Duplicate card" title="Duplicate" @click="emit('duplicate')">⧉</button>
-        <button type="button" class="icon-btn-sm" :aria-pressed="showExtras" title="Colour & teacher note" @click="showExtras = !showExtras">⋯</button>
+        <button type="button" class="icon-btn-sm" :aria-pressed="showExtras" title="Colour & teacher note" aria-label="Card colour and teacher note" @click="showExtras = !showExtras">⋯</button>
         <button type="button" class="icon-btn-sm hover:border-danger-soft hover:text-danger" aria-label="Delete card" @click="emit('remove')">✕</button>
       </div>
     </header>

@@ -17,7 +17,7 @@ const { data: tools, loading, error } = useAsync(() => contentApi.listTools())
         v-for="t in tools ?? []"
         :key="t.slug"
         class="flex items-start gap-5 rounded-card border border-line bg-surface px-6 py-5"
-        :class="{ 'opacity-70': t.status !== 'live' }"
+        :class="{ 'border-dashed border-field': t.status !== 'live' }"
       >
         <span class="text-4xl leading-none" aria-hidden="true">{{ t.icon }}</span>
         <div>

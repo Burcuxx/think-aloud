@@ -7,11 +7,11 @@ export const router = createRouter({
   scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
   routes: [
     { path: '/', name: 'home', component: HomeView },
-    { path: '/blog', name: 'blog', component: () => import('./views/BlogListView.vue') },
+    { path: '/blog', name: 'blog', component: () => import('./views/BlogListView.vue'), meta: { title: 'Blog' } },
     { path: '/blog/:slug', name: 'post', component: () => import('./views/BlogPostView.vue'), props: true },
-    { path: '/about', name: 'about', component: () => import('./views/AboutView.vue') },
-    { path: '/tools', name: 'tools', component: () => import('./views/ToolsView.vue') },
-    { path: '/tools/prompt-cards', name: 'decks', component: () => import('./views/DeckLibraryView.vue') },
+    { path: '/about', name: 'about', component: () => import('./views/AboutView.vue'), meta: { title: 'About us' } },
+    { path: '/tools', name: 'tools', component: () => import('./views/ToolsView.vue'), meta: { title: 'Teacher tools' } },
+    { path: '/tools/prompt-cards', name: 'decks', component: () => import('./views/DeckLibraryView.vue'), meta: { title: 'Prompt cards' } },
     { path: '/tools/prompt-cards/:id/edit', name: 'deck-edit', component: () => import('./views/DeckEditorView.vue'), props: true },
     {
       path: '/tools/prompt-cards/:id/play',
@@ -20,8 +20,37 @@ export const router = createRouter({
       props: true,
       meta: { immersive: true },
     },
-    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue') },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue'), meta: { title: 'Page not found' } },
   ],
+})
+
+/*
+ * Accessibility on navigation (WCAG 2.4.2, 2.4.3): give every page its own
+ * title, and after moving to a new page put keyboard/screen-reader focus on its
+ * heading so the visitor hears where they are. Pages with a dynamic title (blog
+ * post, deck) refine it with setPageTitle().
+ */
+const SITE = 'Think Aloud'
+export function setPageTitle(title?: string) {
+  document.title = title ? `${title} · ${SITE}` : `${SITE} — your thoughts into words`
+}
+
+let firstNavigation = true
+router.afterEach((to, from, failure) => {
+  if (failure) return
+  setPageTitle(to.meta.title)
+  if (firstNavigation) {
+    firstNavigation = false
+    return
+  }
+  if (to.path === from.path) return
+  // Wait for the new page (and any data it loads) to render, then focus its heading.
+  setTimeout(() => {
+    const target = document.querySelector<HTMLElement>('#main h1') ?? document.getElementById('main')
+    if (!target) return
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+  }, 150)
 })
 
 /*

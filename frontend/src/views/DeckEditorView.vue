@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import CardEditor from '@/components/cards/CardEditor.vue'
 import CardStack from '@/components/cards/CardStack.vue'
 import ThemeEditor from '@/components/cards/ThemeEditor.vue'
+import { setPageTitle } from '@/router'
 import { useDecksStore } from '@/stores/decks'
 import type { Deck, PlaySettings } from '@/types/deck'
 import { cardsFromLines, createCard, createStack, isCardEmpty, resizeCards } from '@/utils/deck'
@@ -17,6 +18,7 @@ const router = useRouter()
 
 onMounted(() => store.load())
 const deck = computed<Deck | undefined>(() => store.byId(props.id))
+watch(() => deck.value?.title, () => { const d = deck.value; if (d) setPageTitle(`Edit ${d.title}`) }, { immediate: true })
 
 // Autosave: any content change schedules a debounced save. (updatedAt is left
 // out on purpose: scheduleSave sets it, and watching it would loop.)
@@ -146,6 +148,7 @@ const totalCards = computed(() => deck.value?.stacks.reduce((n, s) => n + s.card
   </div>
 
   <div v-else-if="deck" class="container-site pt-5 pb-12">
+    <h1 class="sr-only">Edit deck: {{ deck.title }}</h1>
     <header class="mb-4 flex flex-wrap items-center gap-3">
       <RouterLink to="/tools/prompt-cards" class="text-sm no-underline">← All decks</RouterLink>
       <input
@@ -197,7 +200,7 @@ const totalCards = computed(() => deck.value?.stacks.reduce((n, s) => n + s.card
               <button
                 type="button"
                 class="cursor-pointer border-0 bg-transparent px-1.5 py-0.5 text-sm font-semibold"
-                :class="{ 'line-through opacity-60': !s.enabled }"
+                :class="{ 'text-muted line-through': !s.enabled }"
                 @click="stackId = s.id"
               >
                 {{ s.name }} <small>({{ s.cards.length }})</small>

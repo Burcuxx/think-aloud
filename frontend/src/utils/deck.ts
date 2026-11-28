@@ -49,7 +49,7 @@ export const THEME_PRESETS: ThemePreset[] = [
   },
   {
     name: 'Ocean',
-    theme: { font: 'nunito', faceBg: '#f0f9ff', faceText: '#0c4a6e', backBg: '#0284c7', backText: '#e0f2fe', backPattern: 'stripes', pageBg: '#e0f2fe', accent: '#0369a1' },
+    theme: { font: 'nunito', faceBg: '#f0f9ff', faceText: '#0c4a6e', backBg: '#0369a1', backText: '#e0f2fe', backPattern: 'stripes', pageBg: '#e0f2fe', accent: '#0369a1' },
   },
   {
     name: 'High contrast',

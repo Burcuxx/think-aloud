@@ -31,97 +31,101 @@ function hide(returnFocus = true) {
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && open.value) hide()
 }
-function onPointer(e: PointerEvent) {
-  if (!open.value) return
-  const target = e.target as Node
-  if (!panel.value?.contains(target) && !trigger.value?.contains(target)) hide(false)
-}
-onMounted(() => {
-  document.addEventListener('keydown', onKey)
-  document.addEventListener('pointerdown', onPointer)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('keydown', onKey)
-  document.removeEventListener('pointerdown', onPointer)
-})
+onMounted(() => document.addEventListener('keydown', onKey))
+onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-50 font-sans text-ink">
-    <div
-      v-if="open"
-      id="a11y-panel"
-      ref="panel"
-      role="dialog"
-      aria-label="Accessibility options"
-      class="absolute bottom-full left-0 mb-3 max-h-[calc(100dvh-6rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-card border border-line bg-surface shadow-float"
-    >
-      <header class="flex items-center justify-between border-b border-line px-4 py-3">
-        <h2 class="m-0 text-base">Accessibility</h2>
-        <button type="button" class="icon-btn-sm" aria-label="Close accessibility options" @click="hide()">✕</button>
-      </header>
+  <!-- Invisible layer behind the open panel: a tap anywhere outside closes it, without also pressing what is underneath. -->
+  <div v-if="open" class="fixed inset-0 z-40" aria-hidden="true" @click="hide(false)" />
 
-      <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <span class="text-sm font-semibold">Text size</span>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            class="icon-btn-sm size-9 text-base"
-            aria-label="Decrease text size"
-            :disabled="settings.textScale <= TEXT_SCALE.min"
-            @click="changeText(-TEXT_SCALE.step)"
-          >
-            A−
-          </button>
-          <output class="w-12 text-center text-sm tabular-nums" aria-live="polite">{{ Math.round(settings.textScale * 100) }}%</output>
-          <button
-            type="button"
-            class="icon-btn-sm size-9 text-base"
-            aria-label="Increase text size"
-            :disabled="settings.textScale >= TEXT_SCALE.max"
-            @click="changeText(TEXT_SCALE.step)"
-          >
-            A+
-          </button>
+  <div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-50 font-sans text-ink">
+    <Transition
+      enter-active-class="transition duration-300 ease-out motion-reduce:transition-none"
+      leave-active-class="transition duration-300 ease-in motion-reduce:transition-none"
+      enter-from-class="translate-y-2 scale-95 opacity-0"
+      leave-to-class="translate-y-2 scale-95 opacity-0"
+    >
+      <!-- Header and Reset stay put; only the options scroll when text is enlarged. -->
+      <div
+        v-if="open"
+        id="a11y-panel"
+        ref="panel"
+        role="dialog"
+        aria-label="Accessibility options"
+        class="absolute bottom-full left-0 mb-3 flex max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[min(20rem,calc(100vw-2rem))] origin-bottom-left flex-col overflow-hidden rounded-card border border-line bg-surface shadow-float"
+      >
+        <div class="flex shrink-0 items-center justify-between border-b border-line px-4 py-3">
+          <h2 class="m-0 text-base">Accessibility</h2>
+          <button type="button" class="icon-btn-sm" aria-label="Close accessibility options" @click="hide()">✕</button>
+        </div>
+
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+            <span class="text-sm font-semibold">Text size</span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="icon-btn-sm size-9 text-base"
+                :disabled="settings.textScale <= TEXT_SCALE.min"
+                @click="changeText(-TEXT_SCALE.step)"
+              >
+                <span aria-hidden="true">A−</span><span class="sr-only">Decrease text size</span>
+              </button>
+              <output class="w-12 text-center text-sm tabular-nums" aria-live="polite">{{ Math.round(settings.textScale * 100) }}%</output>
+              <button
+                type="button"
+                class="icon-btn-sm size-9 text-base"
+                :disabled="settings.textScale >= TEXT_SCALE.max"
+                @click="changeText(TEXT_SCALE.step)"
+              >
+                <span aria-hidden="true">A+</span><span class="sr-only">Increase text size</span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="m-0 list-none p-2">
+            <li v-for="o in OPTIONS" :key="o.key">
+              <button
+                type="button"
+                role="switch"
+                :aria-checked="settings[o.key]"
+                class="flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparent px-2 py-2 text-left hover:bg-surface-2"
+                @click="toggle(o.key)"
+              >
+                <svg viewBox="0 0 24 24" class="size-5 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path :d="o.icon" />
+                </svg>
+                <span class="flex-1">
+                  <span class="block text-sm font-semibold">{{ o.label }}</span>
+                  <span class="block text-xs text-muted">{{ o.hint }}</span>
+                </span>
+                <span
+                  class="relative h-6 w-10 shrink-0 rounded-full transition-colors"
+                  :class="settings[o.key] ? 'bg-navy' : 'border border-field bg-surface-2'"
+                  aria-hidden="true"
+                >
+                  <span
+                    class="absolute top-1/2 size-5 -translate-y-1/2 rounded-full bg-white shadow transition-[left]"
+                    :class="settings[o.key] ? 'left-[1.125rem]' : 'left-0.5'"
+                  />
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="shrink-0 border-t border-line bg-surface px-4 py-3">
+          <button type="button" class="btn btn-sm w-full" :disabled="!isCustomised()" @click="reset">Reset all</button>
         </div>
       </div>
+    </Transition>
 
-      <ul class="m-0 list-none p-2">
-        <li v-for="o in OPTIONS" :key="o.key">
-          <button
-            type="button"
-            role="switch"
-            :aria-checked="settings[o.key]"
-            class="flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparent px-2 py-2 text-left hover:bg-surface-2"
-            @click="toggle(o.key)"
-          >
-            <svg viewBox="0 0 24 24" class="size-5 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path :d="o.icon" />
-            </svg>
-            <span class="flex-1">
-              <span class="block text-sm font-semibold">{{ o.label }}</span>
-              <span class="block text-xs text-muted">{{ o.hint }}</span>
-            </span>
-            <span
-              class="relative h-6 w-10 shrink-0 rounded-full transition-colors"
-              :class="settings[o.key] ? 'bg-navy' : 'bg-line'"
-              aria-hidden="true"
-            >
-              <span class="absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]" :class="settings[o.key] ? 'left-[1.125rem]' : 'left-0.5'" />
-            </span>
-          </button>
-        </li>
-      </ul>
-
-      <footer class="border-t border-line px-4 py-3">
-        <button type="button" class="btn btn-sm w-full" :disabled="!isCustomised()" @click="reset">Reset all</button>
-      </footer>
-    </div>
-
+    <!-- Magenta stands out on every background the site uses (navy footer, navy cards, light pages). -->
     <button
       ref="trigger"
       type="button"
-      class="relative grid size-12 cursor-pointer place-items-center rounded-full border-2 border-white bg-navy text-white shadow-float transition-transform hover:scale-105"
+      class="relative grid size-12 cursor-pointer place-items-center rounded-full border-2 border-white bg-magenta text-white shadow-float ring-1 ring-black/10 transition-transform duration-300 hover:scale-105"
       :aria-expanded="open"
       aria-controls="a11y-panel"
       aria-label="Accessibility options"
@@ -132,7 +136,7 @@ onBeforeUnmount(() => {
         <circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none" />
         <path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1 M12 9.5v4.5 M12 14l-3 6 M12 14l3 6" />
       </svg>
-      <span v-if="isCustomised()" class="absolute -top-0.5 -right-0.5 size-3.5 rounded-full border-2 border-white bg-magenta" aria-hidden="true" />
+      <span v-if="isCustomised()" class="absolute -top-0.5 -right-0.5 size-3.5 rounded-full border-2 border-white bg-sky" aria-hidden="true" />
     </button>
   </div>
 </template>

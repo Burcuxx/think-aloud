@@ -85,7 +85,8 @@ async function remove(d: Deck) {
           :to="`/tools/prompt-cards/${d.id}/play`"
           class="group flex h-[170px] items-center justify-center p-4"
           :style="{ ...themeVars(d.theme), background: d.theme.pageBg }"
-          :aria-label="`Present ${d.title}`"
+          tabindex="-1"
+          aria-hidden="true"
         >
           <div
             v-for="(s, i) in d.stacks.filter((s) => s.enabled).slice(0, 3)"
@@ -104,10 +105,10 @@ async function remove(d: Deck) {
           </p>
           <p v-if="d.description" class="m-0 flex-1 text-sm text-muted">{{ d.description }}</p>
           <div class="mt-2 flex flex-wrap items-center gap-1.5">
-            <RouterLink :to="`/tools/prompt-cards/${d.id}/play`" class="btn btn-sm btn-primary">▶ Present</RouterLink>
-            <RouterLink :to="`/tools/prompt-cards/${d.id}/edit`" class="btn btn-sm">Edit</RouterLink>
-            <button type="button" class="btn btn-sm" @click="store.duplicate(d.id)">Duplicate</button>
-            <button type="button" class="link-btn ml-auto text-danger" @click="remove(d)">Delete</button>
+            <RouterLink :to="`/tools/prompt-cards/${d.id}/play`" class="btn btn-sm btn-primary">▶ Present<span class="sr-only"> {{ d.title }}</span></RouterLink>
+            <RouterLink :to="`/tools/prompt-cards/${d.id}/edit`" class="btn btn-sm">Edit<span class="sr-only"> {{ d.title }}</span></RouterLink>
+            <button type="button" class="btn btn-sm" @click="store.duplicate(d.id)">Duplicate<span class="sr-only"> {{ d.title }}</span></button>
+            <button type="button" class="link-btn ml-auto text-danger" @click="remove(d)">Delete<span class="sr-only"> {{ d.title }}</span></button>
           </div>
         </div>
       </li>

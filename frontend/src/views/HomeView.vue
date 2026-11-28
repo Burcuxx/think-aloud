@@ -42,7 +42,7 @@ const { data: posts } = useAsync(async () => (await contentApi.listPosts()).slic
         v-for="t in tools ?? []"
         :key="t.slug"
         class="relative rounded-card border bg-surface p-4 sm:p-5"
-        :class="t.status === 'live' ? 'border-line transition hover:-translate-y-0.5 hover:shadow-card' : 'border-dashed border-line opacity-70'"
+        :class="t.status === 'live' ? 'border-line transition hover:-translate-y-0.5 hover:shadow-card' : 'border-dashed border-field'"
       >
         <span class="text-3xl" aria-hidden="true">{{ t.icon }}</span>
         <h3 class="my-1.5 text-lg">

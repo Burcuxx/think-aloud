@@ -2,10 +2,13 @@
 import { contentApi } from '@/api/content'
 import MarkdownText from '@/components/content/MarkdownText.vue'
 import { useAsync } from '@/composables/useAsync'
+import { setPageTitle } from '@/router'
+import { watch } from 'vue'
 import { formatDate } from '@/utils/format'
 
 const props = defineProps<{ slug: string }>()
 const { data: post, loading, error } = useAsync(() => contentApi.getPost(props.slug), [() => props.slug])
+watch(post, (p) => p && setPageTitle(p.title))
 </script>
 
 <template>
