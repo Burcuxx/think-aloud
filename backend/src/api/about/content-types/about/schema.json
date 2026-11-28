@@ -1,0 +1,15 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_page",
+  "info": {
+    "singularName": "about",
+    "pluralName": "abouts",
+    "displayName": "About page"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "intro": { "type": "text" },
+    "body": { "type": "richtext" }
+  }
+}

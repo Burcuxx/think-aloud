@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tools",
+  "info": {
+    "singularName": "tool",
+    "pluralName": "tools",
+    "displayName": "Teacher tool",
+    "description": "Tools listed on the site"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "summary": { "type": "text" },
+    "icon": { "type": "string" },
+    "route": { "type": "string" },
+    "status": { "type": "enumeration", "enum": ["live", "coming-soon"], "default": "coming-soon", "required": true },
+    "order": { "type": "integer", "default": 0 }
+  }
+}

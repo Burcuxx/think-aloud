@@ -1,6 +1,8 @@
 # Think Aloud — architecture, CMS and database options
 
-Status: **proposal for discussion**. The frontend is built; the CMS and database are still open decisions.
+Status: **decided (Nov 2026): Strapi 5 + PostgreSQL**, set up in `backend/`. Directus may replace Strapi later.
+
+Why not Directus right now: Directus 12 (MSCL licence) disables filtered permission rules without a licence key, e.g. "the public sees only published posts" or "a teacher sees only their own decks". Small organisations can apply for a free licence (Open Innovation Grant). Until a key is in hand, Strapi (MIT licence) has no such limits. The frontend reads content only through `frontend/src/api/content.ts`, so a later switch touches that file and the backend, not the pages.
 
 ## 1. What the system has to do
 

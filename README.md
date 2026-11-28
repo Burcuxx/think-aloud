@@ -16,11 +16,25 @@ The first tool is **Prompt cards**: teachers build flip-card decks that get stud
 
 ```
 frontend/   Vue 3 + Vite + TypeScript + Tailwind CSS 4 + Pinia + Vue Router
-backend/    Draft Directus + PostgreSQL Docker setup (CMS choice pending)
+backend/    Strapi 5 CMS + PostgreSQL (Docker): blog, about page, team, tools
 docs/       Architecture, CMS & database options, REST API contract, brand guide
 ```
 
 The backend (CMS + REST API) is not built yet. See **[docs/architecture.md](docs/architecture.md)** for the options and the recommendation (Strapi + PostgreSQL).
+
+## Running the CMS (backend)
+
+Needs Docker Desktop.
+
+```bash
+cd backend
+cp .env.example .env     # fill in the secrets (openssl rand -base64 32)
+docker compose up -d     # first start builds the image, takes a few minutes
+```
+
+Open http://localhost:1337/admin and create your admin account. On first start Strapi loads the sample content from `frontend/src/mocks/content.json` and lets the public read published posts, the About page, team members and tools. Drafts are never public.
+
+Content types live in `backend/src/api/` (post, team-member, about, tool). Changes made in the admin's Content-Type Builder are saved there, so commit them.
 
 ## Running the frontend
 
@@ -32,7 +46,7 @@ npm test           # unit tests (Vitest)
 npm run build      # type-check + production build into dist/
 ```
 
-There is no backend yet. Blog, about and tools content comes from `src/mocks/`, and decks are saved in the browser (localStorage, ~5 MB). When the CMS is chosen, only the files in `src/api/` need to change.
+Blog, about and tools content comes from Strapi when `VITE_STRAPI_URL` is set (copy `.env.example` to `.env`), otherwise from the sample content in `src/mocks/`. The GitHub Pages build uses the sample content until the CMS runs on a public server. Decks are saved in the browser (localStorage, ~5 MB).
 
 ### Where things live
 
