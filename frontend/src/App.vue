@@ -7,7 +7,12 @@ const route = useRoute()
 </script>
 
 <template>
-  <SiteHeader />
-  <RouterView />
-  <SiteFooter v-if="!route.meta.immersive" />
+  <!-- Full-height column: main takes the free space, so the footer stays at the bottom on short pages. -->
+  <div class="flex min-h-dvh flex-col">
+    <SiteHeader />
+    <main class="flex-1">
+      <RouterView />
+    </main>
+    <SiteFooter v-if="!route.meta.immersive" />
+  </div>
 </template>

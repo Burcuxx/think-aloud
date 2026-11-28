@@ -121,7 +121,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
     <PlayTimer v-if="deck.play.timerSeconds > 0" :seconds="deck.play.timerSeconds" :restart-key="timerKey" />
 
-    <main class="mx-auto flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-x-4 gap-y-6 *:flex-[1_1_150px] sm:gap-8 sm:*:flex-[1_1_220px]">
+    <div class="mx-auto flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-x-4 gap-y-6 *:flex-[1_1_150px] sm:gap-8 sm:*:flex-[1_1_220px]">
       <p v-if="!activeStacks.length" class="m-0 text-center text-xs opacity-65">All stacks are hidden. Switch one on above.</p>
       <CardStack
         v-for="(s, i) in activeStacks"
@@ -133,7 +133,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         :hotkey="activeStacks.length > 1 && i < 9 ? i + 1 : undefined"
         @reveal="timerKey++"
       />
-    </main>
+    </div>
 
     <p class="m-0 text-center text-xs opacity-65 [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-current [&_kbd]:px-1 [&_kbd]:font-[inherit]">
       Click a card to flip it · <kbd>Space</kbd> flip all · <kbd>←</kbd> back · <kbd>R</kbd> shuffle · <kbd>F</kbd> fullscreen
