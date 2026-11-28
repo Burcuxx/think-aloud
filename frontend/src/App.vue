@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
+import AccessibilityMenu from './components/layout/AccessibilityMenu.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
 import SiteHeader from './components/layout/SiteHeader.vue'
 
@@ -15,4 +16,6 @@ const route = useRoute()
     </main>
     <SiteFooter v-if="!route.meta.immersive" />
   </div>
+  <!-- Outside #app's layout so page filters (greyscale, invert) never affect the menu. -->
+  <Teleport to="body"><AccessibilityMenu /></Teleport>
 </template>

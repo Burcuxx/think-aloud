@@ -1,0 +1,83 @@
+/*
+ * Visitor accessibility options (see src/composables/useAccessibility.ts).
+ * Classes sit on <html>. Filters go on #app so the accessibility menu itself,
+ * which is rendered outside #app, always stays readable.
+ */
+
+/* Greyscale */
+.a11y-greyscale #app {
+  filter: grayscale(1);
+}
+
+/* Negative contrast: invert the page (with its own background, so it turns dark),
+   then turn pictures, videos and the logo back to their real colours. */
+.a11y-invert #app {
+  background: var(--color-page);
+  filter: invert(1) hue-rotate(180deg);
+}
+.a11y-invert #app :is(img, video, iframe, .logo-mark) {
+  filter: invert(1) hue-rotate(180deg);
+}
+.a11y-invert.a11y-greyscale #app {
+  filter: invert(1) hue-rotate(180deg) grayscale(1);
+}
+
+/* High contrast: swap the design tokens for black on white with strong borders. */
+.a11y-contrast {
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #000000;
+  --color-line: #000000;
+  --color-navy: #00005c;
+  --color-sky: #00005c;
+  --color-cyan: #00005c;
+  --color-magenta: #5c0060;
+}
+.a11y-contrast #app :is(button, input, select, textarea, a.btn) {
+  border-color: #000 !important;
+}
+.a11y-contrast #app section[class*='radial-gradient'] {
+  background: #ffffff !important;
+}
+.a11y-contrast #app .opacity-70,
+.a11y-contrast #app .opacity-60 {
+  opacity: 1 !important;
+}
+
+/* Light background: plain white behind everything, including deck backgrounds. */
+.a11y-light {
+  --color-page: #ffffff;
+  --color-surface-2: #ffffff;
+}
+.a11y-light #app [style*='--page-bg'] {
+  --page-bg: #ffffff !important;
+  --play-ink: #000000 !important;
+}
+.a11y-light #app section[class*='radial-gradient'] {
+  background: #ffffff !important;
+}
+
+/* Underline every link. */
+.a11y-underline #app a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+}
+
+/* Readable font everywhere, including inside cards. */
+.a11y-readable #app,
+.a11y-readable #app * {
+  font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+
+/* Stop animations: cards still flip, instantly. */
+.a11y-reduce-motion *,
+.a11y-reduce-motion *::before,
+.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

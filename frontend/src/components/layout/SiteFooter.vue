@@ -3,7 +3,7 @@ import BrandLogo from '@/components/brand/BrandLogo.vue'
 </script>
 
 <template>
-  <footer class="relative bg-navy pt-8 pb-safe text-sm text-indigo-100">
+  <footer class="relative bg-navy pt-8 pb-page-end text-sm text-indigo-100">
     <div class="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-sky to-magenta" aria-hidden="true" />
     <div class="container-site flex flex-wrap items-center justify-between gap-5">
       <BrandLogo :size="36" tagline inverse />

@@ -12,6 +12,13 @@ The first tool is **Prompt cards**: teachers build flip-card decks that get stud
 - **Classroom extras:** speaking timer, progress counter, teacher notes, fullscreen, keyboard shortcuts (`Space` flip all, `←` back, `R` shuffle, `F` fullscreen, `1–9` flip one stack).
 - **Library:** autosave, duplicate, delete, and download/import decks as files to share with colleagues.
 
+## Accessibility
+
+A floating accessibility button (bottom left, on every page) lets visitors change, for this browser:
+text size (90–160%), high contrast, negative contrast, greyscale, light background, underlined links,
+a readable font (Atkinson Hyperlegible) and stopping animations. Code: `src/composables/useAccessibility.ts`,
+`src/components/layout/AccessibilityMenu.vue`, `src/styles/accessibility.css`.
+
 ## Project layout
 
 ```
