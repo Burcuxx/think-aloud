@@ -330,7 +330,7 @@ const totalCards = computed(() => deck.value?.stacks.reduce((n, s) => n + s.card
       </section>
 
       <aside
-        class="-order-1 flex flex-col gap-3 rounded-card bg-(--page-bg) px-4 pt-4 pb-5 font-(family-name:--card-font) text-(--play-ink) shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:order-none"
+        class="-order-1 flex flex-col gap-3 rounded-card bg-(--page-bg) px-4 pt-4 pb-5 font-(family-name:--card-font) text-(--play-ink) shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] lg:sticky lg:top-[calc(var(--header-total)+1rem)] lg:order-none"
         :style="previewStyle"
         aria-label="Live preview"
       >

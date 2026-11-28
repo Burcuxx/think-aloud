@@ -81,7 +81,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <div
     v-else-if="deck"
     ref="stage"
-    class="flex min-h-[calc(100vh-var(--spacing-header))] flex-col gap-5 bg-(--page-bg) px-4 pt-4 pb-8 font-(family-name:--card-font) text-(--play-ink) transition-colors [&:fullscreen]:min-h-screen [&:fullscreen]:justify-center"
+    class="flex min-h-[calc(100dvh-var(--header-total))] flex-col gap-5 bg-(--page-bg) px-safe pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] font-(family-name:--card-font) text-(--play-ink) transition-colors [&:fullscreen]:min-h-dvh [&:fullscreen]:justify-center [&:fullscreen]:pt-[max(1rem,env(safe-area-inset-top))]"
     :style="style"
   >
     <header class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-3">

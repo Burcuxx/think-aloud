@@ -15,8 +15,8 @@ const links = [
 </script>
 
 <template>
-  <header class="sticky top-0 z-20 h-header border-b border-line bg-page/90 backdrop-blur-md">
-    <div class="container-site flex h-full items-center justify-between gap-4">
+  <header class="sticky top-0 z-20 border-b border-line bg-page/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+    <div class="container-site flex h-header items-center justify-between gap-4">
       <RouterLink to="/" class="flex items-center no-underline" aria-label="Think Aloud home"><BrandLogo :size="44" /></RouterLink>
       <button
         type="button"
@@ -29,7 +29,7 @@ const links = [
       </button>
       <nav
         id="site-nav"
-        class="absolute inset-x-0 top-header flex-col border-b border-line bg-surface px-4 pt-2 pb-4 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:p-0"
+        class="absolute inset-x-0 top-full flex-col border-b border-line bg-surface px-safe pt-2 pb-4 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:p-0"
         :class="open ? 'flex' : 'hidden'"
       >
         <RouterLink

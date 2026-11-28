@@ -1,9 +1,24 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/*
+ * Phone safe areas (notch, rounded corners, home indicator). The page is drawn
+ * edge to edge (viewport-fit=cover), so backgrounds reach the screen edges while
+ * these keep text and buttons clear of the cut-outs. env() is 0 where there is none.
+ */
+@utility px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+@utility pb-safe {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
 @layer base {
   :root {
     color-scheme: light;
+    /* Sticky header height including the status-bar area (home-screen app mode). */
+    --header-total: calc(var(--spacing-header) + env(safe-area-inset-top));
   }
   body {
     @apply overflow-x-hidden bg-page font-sans leading-relaxed text-ink antialiased;
@@ -56,7 +71,7 @@
 /* A few repeated controls, shared so every page looks the same. */
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-site px-4 md:px-6;
+    @apply mx-auto w-full max-w-site px-safe md:px-[max(1.5rem,env(safe-area-inset-left))];
   }
   .page {
     @apply pt-8 pb-16;
