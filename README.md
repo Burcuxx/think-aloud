@@ -27,7 +27,7 @@ backend/    Strapi 5 CMS + PostgreSQL (Docker): blog, about page, team, tools
 docs/       Architecture, CMS & database options, REST API contract, brand guide
 ```
 
-The backend (CMS + REST API) is not built yet. See **[docs/architecture.md](docs/architecture.md)** for the options and the recommendation (Strapi + PostgreSQL).
+The backend is a Strapi 5 CMS with PostgreSQL that runs locally in Docker. The live site uses sample content until the CMS is hosted. See **[docs/architecture.md](docs/architecture.md)** for the options that were compared and the reasons for this choice.
 
 ## Running the CMS (backend)
 
